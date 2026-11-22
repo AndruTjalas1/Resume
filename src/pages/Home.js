@@ -26,7 +26,7 @@ function Home() {
     <div className="page">
       <div className="hero">
         <h1>Hi, I'm Andru Tjalas</h1>
-        <p className="subtitle">Computer Science Graduate | Full Stack Developer</p>
+        <p className="subtitle">Computer Science Graduate | Software Engineer | Full Stack Developer</p>
         <div className="hero-buttons">
           <Link to="/projects" className="btn btn-primary">View My Work</Link>
           <Link to="/about" className="btn btn-secondary">Learn More</Link>
@@ -37,8 +37,7 @@ function Home() {
         <h2>Welcome to My Portfolio</h2>
         <div className="card">
           <p>
-            I'm a passionate computer science graduate from Grand Canyon University with a focus on full-stack web development. 
-            This portfolio showcases my projects, skills, and experience in building modern web applications.
+            I'm a computer science graduate from Grand Canyon University's Honors College with experience building and shipping full-stack applications for enterprise AI initiatives. This portfolio highlights my software engineering work, technical skills, projects, and education.
           </p>
         </div>
       </section>
@@ -48,7 +47,7 @@ function Home() {
         <div className="grid">
           <div onClick={() => handleSectionScroll('/about', 'technical-skills')} className="card" style={{ cursor: 'pointer', textDecoration: 'none', color: 'inherit' }}>
             <h3><FaCode className="icon" /> Skills</h3>
-            <p>JavaScript, React, Python, Node.js, MongoDB, and more. Check out the About page for a complete list.</p>
+            <p>Python, Java, JavaScript, TypeScript, SQL, C#, C++, React, FastAPI, PostgreSQL, MongoDB, Azure, Docker, Git, and more.</p>
           </div>
           <div onClick={() => handleSectionScroll('/projects', 'projects')} className="card" style={{ cursor: 'pointer', textDecoration: 'none', color: 'inherit' }}>
             <h3><FaRocket className="icon" /> Projects</h3>
@@ -56,7 +55,7 @@ function Home() {
           </div>
           <div onClick={() => handleSectionScroll('/about', 'education')} className="card" style={{ cursor: 'pointer', textDecoration: 'none', color: 'inherit' }}>
             <h3><FaGraduationCap className="icon" /> Education</h3>
-            <p>Graduated with a Bachelor's degree in Computer Science, Summa Cum Laude, with a 3.86 GPA in April 2026.</p>
+            <p>Earned a B.S. in Computer Science from Grand Canyon University's Honors College in April 2026 with a 3.86 GPA and Summa Cum Laude honors.</p>
           </div>
         </div>
       </section>

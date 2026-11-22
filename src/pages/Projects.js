@@ -12,8 +12,8 @@ function Projects() {
     {
       id: 2,
       title: "Personal Portfolio Website",
-      description: "A React-based portfolio website showcasing my projects and skills with GitHub Pages deployment. Features responsive design, smooth navigation, and modern UI.",
-      technologies: ["React", "CSS3", "GitHub Pages", "React Router"],
+      description: "A responsive portfolio website built with React and TypeScript that showcases my projects and skills with smooth navigation and a modern interface. Published with GitHub Pages and Git for automatic updates when changes are pushed.",
+      technologies: ["React", "TypeScript", "CSS3", "GitHub Pages", "React Router"],
       link: "https://github.com/AndruTjalas1/Resume",
     },
     {
@@ -25,10 +25,10 @@ function Projects() {
     },
     {
       id: 4,
-      title: "Deep Learning Projects",
-      description: "A collection of deep learning projects built with TensorFlow and Keras. Includes neural network implementations, computer vision models, and interactive web deployment showcasing machine learning applications.",
-      technologies: ["Deep Learning", "TensorFlow", "Python", "Vercel"],
-      link: "https://deep-learning-projects-hvkysc8z4-andrus-projects-c70032aa.vercel.app",
+      title: "Deep Learning Models and Apps",
+      description: "A cloud-hosted platform of AI applications featuring RNN, CNN, GAN, and ANN models trained with Python, TensorFlow, and PyTorch. Built with React, FastAPI, and Streamlit, packaged with Docker, and deployed on Vercel and Render.",
+      technologies: ["Deep Learning", "TensorFlow", "PyTorch", "React", "FastAPI", "Docker", "Vercel", "Render"],
+      link: "https://deep-learning-projects-green.vercel.app",
       github: "https://github.com/AndruTjalas1/Deep-Learning-Projects",
     },
     {
@@ -41,8 +41,8 @@ function Projects() {
     {
       id: 6,
       title: "Polygon",
-      description: "A work-in-progress web-based game where players progress through waves, purchase upgrades with branching options and strategic lockouts, and battle through an expansive map with epic boss fights.",
-      technologies: ["TypeScript", "Game Development", "Web Game"],
+      description: "Collaborating with a team to design a top-down rogue-like game with diverse upgrades, branching options, and strategic lockouts. Built with TypeScript, Phaser, and React, with Python and MongoDB handling game data and server logic.",
+      technologies: ["TypeScript", "Phaser", "React", "Python", "MongoDB", "Game Development"],
       link: "https://polygon-gold.vercel.app",
       github: "https://github.com/nolanrd04/Polygon",
     },

@@ -10,8 +10,8 @@ function About() {
         <div className="card">
           <h3>Bachelor's Degree in Computer Science</h3>
           <p><strong>Grand Canyon University</strong> - Phoenix, Arizona</p>
-          <p><strong>GPA:</strong> 3.86 | <strong>Graduated:</strong> April 2026</p>
-          <p>Honors College – Summa Cum Laude</p>
+          <p><strong>September 2023 – April 2026</strong></p>
+          <p><strong>GPA:</strong> 3.86 | <strong>Honors College:</strong> Summa Cum Laude</p>
           <h4 style={{ marginTop: '1rem', marginBottom: '0.5rem' }}>Relevant Coursework:</h4>
           <div className="card-tags">
             <span className="tag">Algorithms & Data Structures</span>
@@ -86,6 +86,9 @@ function About() {
               <span className="tag">Azure</span>
               <span className="tag">AWS</span>
               <span className="tag">Terraform</span>
+              <span className="tag">Jira</span>
+              <span className="tag">Confluence</span>
+              <span className="tag">Agile/Scrum</span>
             </div>
           </div>
 
@@ -125,59 +128,34 @@ function About() {
         <h2><FaBriefcase className="icon" /> Professional Experience</h2>
         
         <div className="card">
-          <h3>Enterprise Platform Solutions Intern</h3>
+          <h3>Software Engineer Intern (Co-op)</h3>
           <p><strong>Paychex</strong> - Phoenix, AZ</p>
           <p><strong>September 2025 - April 2026</strong></p>
-          <p>Working with a team to develop a full stack web application for internal use within the company in line with the company's AI initiatives.</p>
-          <h4 style={{ marginTop: '0.75rem', marginBottom: '0.5rem' }}>Tech Stack:</h4>
-          <div className="card-tags">
-            <span className="tag">Python</span>
-            <span className="tag">Fast API</span>
-            <span className="tag">Node.js</span>
-            <span className="tag">TypeScript</span>
-            <span className="tag">React</span>
-            <span className="tag">Azure</span>
-            <span className="tag">PostgreSQL</span>
-            <span className="tag">Jira</span>
-            <span className="tag">Confluence</span>
-            <span className="tag">Webex</span>
-            <span className="tag">Citrix</span>
-            <span className="tag">GitHub</span>
-            <span className="tag">Miro</span>
-          </div>
+          <p>Built and shipped an internal web application supporting enterprise AI initiatives, creating employee-facing screens with React, TypeScript, and Node.js.</p>
+          <p>Developed application logic and PostgreSQL data storage with Python and FastAPI, hosted on Azure. Worked in an agile team, planning with Jira and Confluence and collaborating through GitHub, Miro, Webex, and Citrix.</p>
         </div>
 
         <div className="card">
-          <h3>Technology Instructors Assistant</h3>
+          <h3>Technology Instructor's Assistant</h3>
           <p><strong>Grand Canyon University</strong> - Phoenix, AZ</p>
           <p><strong>September 2025 - April 2026</strong></p>
-          <p>I assist students by answering their questions and giving advice on their assignments in class and outside of class. I hold office hours in the lab so students can come work on their projects outside of class time as well as ask questions.</p>
-          <h4 style={{ marginTop: '0.75rem', marginBottom: '0.5rem' }}>Tech Stack:</h4>
-          <div className="card-tags">
-            <span className="tag">Unity</span>
-            <span className="tag">C#</span>
-            <span className="tag">C</span>
-            <span className="tag">Flex</span>
-            <span className="tag">Bison</span>
-            <span className="tag">Linux</span>
-            <span className="tag">GitHub</span>
-          </div>
+          <p>Helped students build and debug game projects during class and weekly office hours using Unity and C#.</p>
+          <p>Guided students through systems and language-processing assignments in C, Flex, and Bison on Linux, using GitHub to review and track work.</p>
         </div>
 
         <div className="card">
-          <h3>Game Designer (Publishing Cycle 2025)</h3>
-          <p><strong>Kentish Publishing Company</strong> - Houston, TX</p>
+          <h3>Game Designer</h3>
+          <p><strong>Kentish Publishing Company</strong> - Remote</p>
           <p><strong>May 2025 - June 2025</strong></p>
-          <p>I collaborated as part of a team to help create a simple demo for a game, where I helped with overall game design as well as implementation of a responsive and flexible dialogue system that would suit future needs.</p>
-          <h4 style={{ marginTop: '0.75rem', marginBottom: '0.5rem' }}>Tools & Technologies:</h4>
-          <div className="card-tags">
-            <span className="tag">Unity</span>
-            <span className="tag">C#</span>
-            <span className="tag">Trello</span>
-            <span className="tag">Discord</span>
-            <span className="tag">GitHub</span>
-            <span className="tag">Miro</span>
-          </div>
+          <p>Designed and built a game demo with a remote team using Unity and C#, including a flexible dialogue system designed for future extension.</p>
+          <p>Used Trello, Discord, GitHub, and Miro to keep the team organized and synchronized.</p>
+        </div>
+
+        <div className="card">
+          <h3>Tutor</h3>
+          <p><strong>Self-Employed</strong></p>
+          <p><strong>August 2022 - December 2024</strong></p>
+          <p>Tutored students one-on-one primarily in math, as well as English and grammar. Grew clients through word of mouth after starting through a high school peer tutoring referral program. Continued as a volunteer through a college program, helping students understand difficult concepts and complete coursework.</p>
         </div>
       </section>
 

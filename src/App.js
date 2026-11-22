@@ -51,10 +51,10 @@ function App() {
         </main>
 
         <footer className="footer">
-          <p>&copy; 2025 Andru Tjalas. All rights reserved.</p>
+          <p>&copy; 2026 Andru Tjalas. All rights reserved.</p>
           <div className="social-links">
             <a href="https://github.com/AndruTjalas1" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/andru-tjalas" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:andrutjalas@gmail.com">Email</a>
           </div>
         </footer>
