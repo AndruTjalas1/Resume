@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaCode, FaRocket, FaGraduationCap, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaCode, FaRocket, FaGraduationCap } from 'react-icons/fa';
 
 // ADJUST THIS VALUE TO FINE-TUNE THE SCROLL POSITION (in pixels)
 const SCROLL_OFFSET = 100;
 
 function Home() {
   const navigate = useNavigate();
+  const emailAddress = 'andrutjalas@gmail.com';
 
   const handleSectionScroll = (path, sectionId) => {
     navigate(path);
@@ -63,20 +64,18 @@ function Home() {
       <section>
         <h2>Get In Touch</h2>
         <div className="card" style={{ textAlign: 'center' }}>
-          <p><strong>Availability:</strong> Monday through Friday</p>
-          <p><strong>Preferred contact method:</strong> Email</p>
-          <p>Feel free to reach out through any of these channels:</p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
-            <a href="https://github.com/AndruTjalas1" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--secondary-color)', textDecoration: 'none', fontSize: '1.1rem' }}>
-              <FaGithub /> GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/andru-tjalas" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--secondary-color)', textDecoration: 'none', fontSize: '1.1rem' }}>
-              <FaLinkedin /> LinkedIn
-            </a>
-            <a href="mailto:andrutjalas@gmail.com" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--secondary-color)', textDecoration: 'none', fontSize: '1.1rem' }}>
-              <FaEnvelope /> Email
-            </a>
-          </div>
+          <p>I am available for contact Monday through Friday.</p>
+          <p>
+            The best way to reach me is by email at{' '}
+            <a href="mailto:andrutjalas@gmail.com">andrutjalas@gmail.com</a>, or on{' '}
+            <a href="https://www.linkedin.com/in/andru-tjalas" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+          </p>
+          <p>
+            You can see my work in the{' '}
+            <Link to="/projects">Projects</Link> and{' '}
+            <Link to="/about">About</Link> tabs, or on{' '}
+            <a href="https://github.com/AndruTjalas1" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
         </div>
       </section>
     </div>

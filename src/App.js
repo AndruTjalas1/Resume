@@ -55,7 +55,7 @@ function App() {
           <div className="social-links">
             <a href="https://github.com/AndruTjalas1" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/andru-tjalas" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="mailto:andrutjalas@gmail.com">Email</a>
+            <a href="mailto:andrutjalas@gmail.com">andrutjalas@gmail.com</a>
           </div>
         </footer>
       </div>
