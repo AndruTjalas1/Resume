@@ -40,7 +40,7 @@ See [SETUP_GUIDE.md](./SETUP_GUIDE.md) for detailed setup and deployment instruc
 
 ### Update Your Info
 1. Edit the pages in `src/pages/` with your information
-2. Update social links in `src/App.js`
+2. Update social links in `src/components/BottomBanner.js`
 3. Add your projects to `src/pages/Projects.js`
 
 ### Styling
@@ -50,6 +50,20 @@ See [SETUP_GUIDE.md](./SETUP_GUIDE.md) for detailed setup and deployment instruc
 
 ### Add Sections
 Create new pages in `src/pages/` and add routes in `src/App.js`.
+
+## Layout Map (Top and Bottom Banners)
+
+If you are looking for the site-wide top and bottom banners, start here:
+
+- `src/components/TopBanner.js`: Top banner (navigation/header shown on every page)
+- `src/components/BottomBanner.js`: Bottom banner (footer shown on every page)
+- `src/App.js`: App shell that renders `TopBanner`, page routes, and `BottomBanner`
+
+Page content lives in `src/pages/`:
+
+- `src/pages/Home.js`
+- `src/pages/Projects.js`
+- `src/pages/About.js`
 
 ## Deployment
 
@@ -65,12 +79,13 @@ See [SETUP_GUIDE.md](./SETUP_GUIDE.md) for detailed deployment steps.
 
 ```
 src/
-├── components/     (Reusable components)
-├── pages/         (Page components)
+├── components/     (Shared layout pieces)
+│   ├── TopBanner.js
+│   └── BottomBanner.js
+├── pages/          (Page components)
 │   ├── Home.js
 │   ├── Projects.js
 │   ├── About.js
-│   └── Contact.js
 ├── App.js         (Main app component)
 ├── App.css        (Global styles)
 └── index.js       (Entry point)
