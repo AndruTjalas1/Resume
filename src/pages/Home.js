@@ -2,6 +2,9 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaCode, FaRocket, FaGraduationCap } from 'react-icons/fa';
 
+//===========
+// SCROLL SETTINGS
+//===========
 // ADJUST THIS VALUE TO FINE-TUNE THE SCROLL POSITION (in pixels)
 const SCROLL_OFFSET = 100;
 
@@ -25,6 +28,9 @@ function Home() {
 
   return (
     <div className="page">
+      {/*===========
+      HERO / HOME PAGE HEADER
+      ===========*/}
       <div className="hero">
         <h1>Hi, I'm Andru Tjalas</h1>
         <p className="subtitle">Computer Science Graduate | Software Engineer | Full Stack Developer</p>
@@ -34,6 +40,9 @@ function Home() {
         </div>
       </div>
 
+      {/*===========
+      WELCOME / PORTFOLIO INTRODUCTION
+      ===========*/}
       <section>
         <h2>Welcome to My Portfolio</h2>
         <div className="card">
@@ -43,6 +52,9 @@ function Home() {
         </div>
       </section>
 
+      {/*===========
+      QUICK SUMMARY CARDS
+      ===========*/}
       <section>
         <h2>Quick Summary</h2>
         <div className="grid">
@@ -61,6 +73,9 @@ function Home() {
         </div>
       </section>
 
+      {/*===========
+      GET IN TOUCH / CONTACT SECTION
+      ===========*/}
       <section>
         <h2>Get In Touch</h2>
         <div className="card" style={{ textAlign: 'center' }}>

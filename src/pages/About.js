@@ -4,7 +4,14 @@ import { FaBook, FaLaptopCode, FaTools, FaBriefcase, FaHeart, FaTrophy } from 'r
 function About() {
   return (
     <div className="page">
+      {/*===========
+      ABOUT PAGE HEADER
+      ===========*/}
       <h1>About Me</h1>
+
+      {/*===========
+      EDUCATION SECTION
+      ===========*/}
       <section id="education">
         <h2><FaBook className="icon" /> Education</h2>
         <div className="card">
@@ -12,6 +19,7 @@ function About() {
           <p><strong>Grand Canyon University</strong> - Phoenix, Arizona</p>
           <p><strong>September 2023 – April 2026</strong></p>
           <p><strong>GPA:</strong> 3.86 | <strong>Honors College:</strong> Summa Cum Laude</p>
+          {/*----------- EDUCATION: RELEVANT COURSEWORK -----------*/}
           <h4 style={{ marginTop: '1rem', marginBottom: '0.5rem' }}>Relevant Coursework:</h4>
           <div className="card-tags">
             <span className="tag">Algorithms & Data Structures</span>
@@ -29,6 +37,7 @@ function About() {
           </div>
         </div>
 
+        {/*----------- EDUCATION: HIGH SCHOOL -----------*/}
         <div className="card">
           <h3>High School Diploma</h3>
           <p><strong>Pusch Ridge Christian Academy (PRCS)</strong> - Tucson, Arizona</p>
@@ -37,9 +46,13 @@ function About() {
         </div>
       </section>
 
+      {/*===========
+      TECHNICAL SKILLS SECTION
+      ===========*/}
       <section id="technical-skills">
         <h2><FaLaptopCode className="icon" /> Technical Skills</h2>
         <div className="grid">
+          {/*----------- SKILL CATEGORY: PROGRAMMING LANGUAGES -----------*/}
           <div className="card">
             <h3><FaLaptopCode className="icon" /> Programming Languages</h3>
             <div className="card-tags">
@@ -53,6 +66,7 @@ function About() {
             </div>
           </div>
 
+          {/*----------- SKILL CATEGORY: DATA & ANALYTICS -----------*/}
           <div className="card">
             <h3>Data & Analytics</h3>
             <div className="card-tags">
@@ -64,6 +78,7 @@ function About() {
             </div>
           </div>
 
+          {/*----------- SKILL CATEGORY: DATABASES -----------*/}
           <div className="card">
             <h3>Databases</h3>
             <div className="card-tags">
@@ -75,6 +90,7 @@ function About() {
             </div>
           </div>
 
+          {/*----------- SKILL CATEGORY: SYSTEMS & TOOLS -----------*/}
           <div className="card">
             <h3><FaTools className="icon" /> Systems & Tools</h3>
             <div className="card-tags">
@@ -92,6 +108,7 @@ function About() {
             </div>
           </div>
 
+          {/*----------- SKILL CATEGORY: SECURITY -----------*/}
           <div className="card">
             <h3>Security</h3>
             <div className="card-tags">
@@ -102,6 +119,7 @@ function About() {
             </div>
           </div>
 
+          {/*----------- SKILL CATEGORY: CORE COMPETENCIES -----------*/}
           <div className="card">
             <h3><FaHeart className="icon" /> Core Competencies</h3>
             <div className="card-tags">
@@ -114,6 +132,9 @@ function About() {
         </div>
       </section>
 
+      {/*===========
+      AWARDS & COMPETITIONS SECTION
+      ===========*/}
       <section>
         <h2><FaTrophy className="icon" /> Awards & Competitions</h2>
         <div className="card">
@@ -124,9 +145,13 @@ function About() {
         </div>
       </section>
 
+      {/*===========
+      PROFESSIONAL EXPERIENCE SECTION
+      ===========*/}
       <section>
         <h2><FaBriefcase className="icon" /> Professional Experience</h2>
-        
+
+        {/*----------- EXPERIENCE: SOFTWARE ENGINEER INTERN -----------*/}
         <div className="card">
           <h3>Software Engineer Intern (Co-op)</h3>
           <p><strong>Paychex</strong> - Phoenix, AZ</p>
@@ -135,6 +160,7 @@ function About() {
           <p>Developed application logic and PostgreSQL data storage with Python and FastAPI, hosted on Azure. Worked in an agile team, planning with Jira and Confluence and collaborating through GitHub, Miro, Webex, and Citrix.</p>
         </div>
 
+        {/*----------- EXPERIENCE: TECHNOLOGY INSTRUCTOR'S ASSISTANT -----------*/}
         <div className="card">
           <h3>Technology Instructor's Assistant</h3>
           <p><strong>Grand Canyon University</strong> - Phoenix, AZ</p>
@@ -143,6 +169,7 @@ function About() {
           <p>Guided students through systems and language-processing assignments in C, Flex, and Bison on Linux, using GitHub to review and track work.</p>
         </div>
 
+        {/*----------- EXPERIENCE: GAME DESIGNER -----------*/}
         <div className="card">
           <h3>Game Designer</h3>
           <p><strong>Kentish Publishing Company</strong> - Remote</p>
@@ -151,6 +178,7 @@ function About() {
           <p>Used Trello, Discord, GitHub, and Miro to keep the team organized and synchronized.</p>
         </div>
 
+        {/*----------- EXPERIENCE: TUTOR -----------*/}
         <div className="card">
           <h3>Tutor</h3>
           <p><strong>Self-Employed</strong></p>
@@ -159,13 +187,16 @@ function About() {
         </div>
       </section>
 
+      {/*===========
+      INTERESTS SECTION
+      ===========*/}
       <section>
         <h2><FaHeart className="icon" /> Interests</h2>
         <div className="card">
           <p>
-            I'm passionate about building user-friendly web applications, learning new technologies, 
-            and solving complex problems through code. I enjoy collaborating with teams and contributing 
-            to projects that make an impact. I'm particularly interested in full stack development and 
+            I'm passionate about building user-friendly web applications, learning new technologies,
+            and solving complex problems through code. I enjoy collaborating with teams and contributing
+            to projects that make an impact. I'm particularly interested in full stack development and
             exploring innovative solutions in software engineering.
           </p>
         </div>

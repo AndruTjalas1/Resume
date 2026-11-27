@@ -11,6 +11,9 @@ function App() {
   return (
     <Router>
       <div className="App">
+        {/*===========
+        NAVIGATION BAR
+        ===========*/}
         <nav className="navbar">
           <div className="nav-container">
             <Link to="/" className="nav-logo">
@@ -42,6 +45,9 @@ function App() {
           </div>
         </nav>
 
+        {/*===========
+        PAGE ROUTES / MAIN CONTENT
+        ===========*/}
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -50,6 +56,9 @@ function App() {
           </Routes>
         </main>
 
+        {/*===========
+        FOOTER
+        ===========*/}
         <footer className="footer">
           <p>&copy; 2026 Andru Tjalas. All rights reserved.</p>
           <div className="social-links">
