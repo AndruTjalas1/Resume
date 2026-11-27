@@ -10,7 +10,6 @@ const SCROLL_OFFSET = 100;
 
 function Home() {
   const navigate = useNavigate();
-  const emailAddress = 'andrutjalas@gmail.com';
 
   const handleSectionScroll = (path, sectionId) => {
     navigate(path);
