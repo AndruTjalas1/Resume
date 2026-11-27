@@ -63,6 +63,8 @@ function Home() {
       <section>
         <h2>Get In Touch</h2>
         <div className="card" style={{ textAlign: 'center' }}>
+          <p><strong>Availability:</strong> Monday through Friday</p>
+          <p><strong>Preferred contact method:</strong> Email</p>
           <p>Feel free to reach out through any of these channels:</p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
             <a href="https://github.com/AndruTjalas1" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--secondary-color)', textDecoration: 'none', fontSize: '1.1rem' }}>
