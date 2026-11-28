@@ -1,0 +1,60 @@
+# Portfolio Improvements — Prioritized
+
+## 1. Convert the strongest projects into visual case studies
+- [ ] Select 3-5 strongest projects (consider Deep Learning, Polygon, Kafka, and CityServe).
+- [ ] Add polished screenshots and/or short demo videos.
+- [ ] Add architecture diagrams where helpful.
+- [ ] For each project, explain: problem, contribution, technical decisions, challenges, results, and lessons learned.
+- [ ] Replace “More Projects Coming Soon” with only completed work.
+
+## 2. Add measurable achievements
+- [ ] Add metrics for project performance, testing, users, response time, cost savings, or time saved.
+- [ ] Quantify impact from the Paychex internship.
+- [ ] Quantify impact and team contribution from the GCU Cloudathon win.
+- [ ] Replace vague technology descriptions with concise, result-oriented bullets.
+
+## 3. Make project presentation more convincing
+- [ ] Place live demo and GitHub links prominently on every project card.
+- [ ] Verify that every deployed project is working.
+- [ ] Pin the strongest 3-5 repositories on GitHub.
+- [ ] Improve project README files with setup steps, screenshots, architecture, testing, and deployment details.
+- [ ] Add testing, CI/CD, and deployment evidence to strong projects.
+
+## 4. Improve the hiring call to action
+- [ ] Add a prominent “Download Resume” button.
+- [ ] Add a clear statement near the hero: “Available for software engineering roles.”
+- [ ] Add a concise skills and experience summary near the top of the home page.
+- [ ] Add location and work authorization status to the About page if appropriate.
+- [ ] Include target roles or role interests.
+
+## 5. Improve accessibility and user experience
+- [ ] Replace clickable card `<div>` elements with accessible buttons or links.
+- [ ] Highlight the active navigation route.
+- [ ] Improve keyboard navigation and visible focus states.
+- [ ] Review mobile layout and navigation.
+- [ ] Improve card hierarchy and visual distinction.
+- [ ] Refine typography and spacing for a less generic blue-and-gray appearance.
+
+## 6. Add project discovery features
+- [ ] Add a featured-project section to the home page.
+- [ ] Add project filtering by technology or domain.
+- [ ] Add project category labels or featured tags.
+
+## 7. Improve SEO and social sharing
+- [ ] Add a descriptive page title and meta description in `public/index.html`.
+- [ ] Add Open Graph tags for LinkedIn and social sharing.
+- [ ] Add a professional favicon and social preview image.
+- [ ] Review image alt text and link descriptions.
+
+## 8. Add credibility without clutter
+- [ ] Add a short technical blog or “What I learned” section.
+- [ ] Add only relevant certifications.
+- [ ] Add testimonials or references from professors, coworkers, or teammates if available.
+- [ ] Add a concise GitHub activity or open-source contribution summary.
+
+## 9. Final review
+- [ ] Ask 2-3 engineers to review the site and project case studies.
+- [ ] Ask reviewers to complete a mobile and desktop usability pass.
+- [ ] Test every internal and external link.
+- [ ] Confirm all project demos remain live.
+- [ ] Proofread for grammar, dates, and role descriptions.
