@@ -36,6 +36,13 @@ function Home() {
         <div className="hero-buttons">
           <Link to="/projects" className="btn btn-primary">View My Work</Link>
           <Link to="/about" className="btn btn-secondary">Learn More</Link>
+          <a
+            href={`${process.env.PUBLIC_URL}/Resume-AndruTjalas-QA.docx`}
+            className="btn btn-secondary"
+            download="Andru-Tjalas-Resume.docx"
+          >
+            Download Resume
+          </a>
         </div>
       </div>
 
