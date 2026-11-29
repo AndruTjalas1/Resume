@@ -21,7 +21,7 @@
 - [ ] Add testing, CI/CD, and deployment evidence to strong projects.
 
 ## 4. Improve the hiring call to action
-- [ ] Add a prominent “Download Resume” button.
+- [x] Add a prominent “Download Resume” button.
 - [ ] Add a clear statement near the hero: “Available for software engineering roles.”
 - [ ] Add a concise skills and experience summary near the top of the home page.
 - [ ] Add location and work authorization status to the About page if appropriate.
