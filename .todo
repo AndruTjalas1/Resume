@@ -36,9 +36,11 @@
 - [ ] Refine typography and spacing for a less generic blue-and-gray appearance.
 
 ## 6. Add project discovery features
-- [ ] Add a featured-project section to the home page.
+- [x] Add a featured-project section to the home page.
 - [ ] Add project filtering by technology or domain.
 - [ ] Add project category labels or featured tags.
+- [ ] Add a turn animation when the Home page featured-project carousel rotates.
+- [ ] Link each Home page featured-project card to the Projects page.
 
 ## 7. Improve SEO and social sharing
 - [ ] Add a descriptive page title and meta description in `public/index.html`.
