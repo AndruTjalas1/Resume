@@ -1,15 +1,59 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaCode, FaRocket, FaGraduationCap } from 'react-icons/fa';
+import projects from '../data/projects';
 
 //===========
 // SCROLL SETTINGS
 //===========
 // ADJUST THIS VALUE TO FINE-TUNE THE SCROLL POSITION (in pixels)
 const SCROLL_OFFSET = 100;
+const CAROUSEL_SIZE = 3;
+const AUTO_ROTATE_MS = 5000;
 
 function Home() {
   const navigate = useNavigate();
+  const featuredProjects = useMemo(() => projects.filter((project) => project.featured), []);
+  const [carouselStart, setCarouselStart] = useState(0);
+
+  const rotateNext = () => {
+    if (featuredProjects.length <= 1) {
+      return;
+    }
+
+    setCarouselStart((prev) => (prev + 1) % featuredProjects.length);
+  };
+
+  const rotatePrev = () => {
+    if (featuredProjects.length <= 1) {
+      return;
+    }
+
+    setCarouselStart((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length);
+  };
+
+  useEffect(() => {
+    if (featuredProjects.length <= 1) {
+      return undefined;
+    }
+
+    const timerId = setInterval(() => {
+      setCarouselStart((prev) => (prev + 1) % featuredProjects.length);
+    }, AUTO_ROTATE_MS);
+
+    return () => clearInterval(timerId);
+  }, [featuredProjects.length]);
+
+  const visibleFeaturedProjects = useMemo(() => {
+    if (featuredProjects.length <= CAROUSEL_SIZE) {
+      return featuredProjects;
+    }
+
+    return Array.from({ length: CAROUSEL_SIZE }, (_, offset) => {
+      const index = (carouselStart + offset) % featuredProjects.length;
+      return featuredProjects[index];
+    });
+  }, [featuredProjects, carouselStart]);
 
   const handleSectionScroll = (path, sectionId) => {
     navigate(path);
@@ -76,6 +120,43 @@ function Home() {
             <h3><FaGraduationCap className="icon" /> Education</h3>
             <p>Earned a B.S. in Computer Science from Grand Canyon University's Honors College in April 2026 with a 3.86 GPA and Summa Cum Laude honors.</p>
           </div>
+        </div>
+      </section>
+
+      {/*===========
+      FEATURED PROJECTS CAROUSEL
+      ===========*/}
+      <section>
+        <h2>Featured Projects</h2>
+        <div className="featured-projects-carousel" aria-label="Featured projects carousel">
+          <button type="button" className="carousel-arrow" onClick={rotatePrev} aria-label="Previous featured projects" disabled={featuredProjects.length <= 1}>
+            &lt;
+          </button>
+
+          <div className="featured-projects-row">
+            {visibleFeaturedProjects.map((project) => (
+              <article key={project.id} className="card featured-project-card">
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="card-tags">
+                  {project.technologies.slice(0, 4).map((tech, index) => (
+                    <span key={index} className="tag">{tech}</span>
+                  ))}
+                </div>
+                {project.link !== '#' && (
+                  <p style={{ marginTop: '1rem' }}>
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
+                      View {project.github ? 'Live' : 'Project'}
+                    </a>
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+
+          <button type="button" className="carousel-arrow" onClick={rotateNext} aria-label="Next featured projects" disabled={featuredProjects.length <= 1}>
+            &gt;
+          </button>
         </div>
       </section>
 

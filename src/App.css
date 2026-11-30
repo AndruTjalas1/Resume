@@ -266,6 +266,57 @@ section {
   display: flex;
 }
 
+/* Featured Projects Carousel */
+.featured-projects-carousel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.featured-projects-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.featured-project-card {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-project-card p {
+  flex: 1;
+}
+
+.carousel-arrow {
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--primary-color);
+  border-radius: 999px;
+  background: white;
+  color: var(--primary-color);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.carousel-arrow:hover {
+  background-color: var(--primary-color);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* Form Styles */
 .form-group {
   margin-bottom: 1.5rem;
@@ -361,5 +412,18 @@ section {
 
   .btn {
     width: 100%;
+  }
+
+  .featured-projects-carousel {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .featured-projects-row {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-arrow {
+    justify-self: center;
   }
 }
