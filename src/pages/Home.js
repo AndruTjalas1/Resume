@@ -81,7 +81,7 @@ function Home() {
           <Link to="/projects" className="btn btn-primary">View My Work</Link>
           <Link to="/about" className="btn btn-secondary">Learn More</Link>
           <a
-            href={`${process.env.PUBLIC_URL}/Resume-AndruTjalas-QA.docx`}
+            href={`${process.env.PUBLIC_URL}/Resume-AndruTjalas-QA.pdf`}
             className="btn btn-secondary"
             download="Andru-Tjalas-Resume.docx"
           >
