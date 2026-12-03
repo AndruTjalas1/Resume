@@ -83,7 +83,7 @@ function Home() {
           <a
             href={`${process.env.PUBLIC_URL}/Resume-AndruTjalas-QA.pdf`}
             className="btn btn-secondary"
-            download="Andru-Tjalas-Resume.docx"
+            download="Andru-Tjalas-Resume.pdf"
           >
             Download Resume
           </a>
