@@ -40,7 +40,7 @@
 - [ ] Add project filtering by technology or domain.
 - [ ] Add project category labels or featured tags.
 - [x] Add a turn animation when the Home page featured-project carousel rotates.
-- [ ] Link each Home page featured-project card to the Projects page.
+- [x] Link each Home page featured-project card to the Projects page.
 
 ## 7. Improve SEO and social sharing
 - [ ] Add a descriptive page title and meta description in `public/index.html`.
