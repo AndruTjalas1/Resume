@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaCode, FaRocket, FaGraduationCap } from 'react-icons/fa';
 import projects from '../data/projects';
@@ -14,46 +14,95 @@ const AUTO_ROTATE_MS = 5000;
 function Home() {
   const navigate = useNavigate();
   const featuredProjects = useMemo(() => projects.filter((project) => project.featured), []);
-  const [carouselStart, setCarouselStart] = useState(0);
+  const canScrollCarousel = featuredProjects.length > CAROUSEL_SIZE;
+  const carouselProjects = canScrollCarousel
+    ? [...featuredProjects, ...featuredProjects, ...featuredProjects]
+    : featuredProjects;
+  const [carouselPosition, setCarouselPosition] = useState(
+    canScrollCarousel ? featuredProjects.length : 0
+  );
+  const [carouselStep, setCarouselStep] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [transitionsEnabled, setTransitionsEnabled] = useState(false);
+  const carouselTrackRef = useRef(null);
 
   const rotateNext = () => {
-    if (featuredProjects.length <= 1) {
+    if (!canScrollCarousel || isAnimating) {
       return;
     }
 
-    setCarouselStart((prev) => (prev + 1) % featuredProjects.length);
+    setIsAnimating(true);
+    setCarouselPosition((prev) => prev + 1);
   };
 
   const rotatePrev = () => {
-    if (featuredProjects.length <= 1) {
+    if (!canScrollCarousel || isAnimating) {
       return;
     }
 
-    setCarouselStart((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length);
+    setIsAnimating(true);
+    setCarouselPosition((prev) => prev - 1);
   };
 
   useEffect(() => {
-    if (featuredProjects.length <= 1) {
+    if (!canScrollCarousel || carouselStep === 0) {
       return undefined;
     }
 
     const timerId = setInterval(() => {
-      setCarouselStart((prev) => (prev + 1) % featuredProjects.length);
+      setIsAnimating(true);
+      setCarouselPosition((prev) => prev + 1);
     }, AUTO_ROTATE_MS);
 
     return () => clearInterval(timerId);
-  }, [featuredProjects.length]);
+  }, [canScrollCarousel, carouselStep]);
 
-  const visibleFeaturedProjects = useMemo(() => {
-    if (featuredProjects.length <= CAROUSEL_SIZE) {
-      return featuredProjects;
+  useLayoutEffect(() => {
+    const track = carouselTrackRef.current;
+    if (!track) {
+      return undefined;
     }
 
-    return Array.from({ length: CAROUSEL_SIZE }, (_, offset) => {
-      const index = (carouselStart + offset) % featuredProjects.length;
-      return featuredProjects[index];
-    });
-  }, [featuredProjects, carouselStart]);
+    const measureStep = () => {
+      const firstCard = track.firstElementChild;
+      if (!firstCard) {
+        return;
+      }
+
+      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      setCarouselStep(firstCard.getBoundingClientRect().width + gap);
+    };
+
+    measureStep();
+    const observer = new ResizeObserver(measureStep);
+    observer.observe(track);
+    const frameId = requestAnimationFrame(() => setTransitionsEnabled(true));
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frameId);
+    };
+  }, [carouselProjects.length]);
+
+  const handleCarouselTransitionEnd = (event) => {
+    if (event.target !== event.currentTarget || event.propertyName !== 'transform') {
+      return;
+    }
+
+    setIsAnimating(false);
+
+    if (carouselPosition >= featuredProjects.length * 2 || carouselPosition < featuredProjects.length) {
+      const centeredPosition = carouselPosition >= featuredProjects.length * 2
+        ? carouselPosition - featuredProjects.length
+        : carouselPosition + featuredProjects.length;
+
+      setTransitionsEnabled(false);
+      setCarouselPosition(centeredPosition);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setTransitionsEnabled(true));
+      });
+    }
+  };
 
   const handleSectionScroll = (path, sectionId) => {
     navigate(path);
@@ -129,32 +178,43 @@ function Home() {
       <section>
         <h2>Featured Projects</h2>
         <div className="featured-projects-carousel" aria-label="Featured projects carousel">
-          <button type="button" className="carousel-arrow" onClick={rotatePrev} aria-label="Previous featured projects" disabled={featuredProjects.length <= 1}>
+          <button type="button" className="carousel-arrow" onClick={rotatePrev} aria-label="Previous featured project" disabled={!canScrollCarousel || isAnimating || carouselStep === 0}>
             &lt;
           </button>
 
           <div className="featured-projects-row">
-            {visibleFeaturedProjects.map((project) => (
-              <article key={project.id} className="card featured-project-card">
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="card-tags">
-                  {project.technologies.slice(0, 4).map((tech, index) => (
-                    <span key={index} className="tag">{tech}</span>
-                  ))}
-                </div>
-                {project.link !== '#' && (
-                  <p style={{ marginTop: '1rem' }}>
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
-                      View {project.github ? 'Live' : 'Project'}
-                    </a>
-                  </p>
-                )}
-              </article>
-            ))}
+            <div
+              ref={carouselTrackRef}
+              className={`featured-projects-track${transitionsEnabled ? ' transitions-enabled' : ''}`}
+              onTransitionEnd={handleCarouselTransitionEnd}
+              style={{ transform: `translate3d(-${carouselPosition * carouselStep}px, 0, 0)` }}
+            >
+              {carouselProjects.map((project, index) => (
+                <article
+                  key={`${index}-${project.id}`}
+                  className="card featured-project-card"
+                  aria-hidden={index < carouselPosition || index >= carouselPosition + CAROUSEL_SIZE}
+                >
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="card-tags">
+                    {project.technologies.slice(0, 4).map((tech, techIndex) => (
+                      <span key={techIndex} className="tag">{tech}</span>
+                    ))}
+                  </div>
+                  {project.link !== '#' && (
+                    <p style={{ marginTop: '1rem' }}>
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" tabIndex={index >= carouselPosition && index < carouselPosition + CAROUSEL_SIZE ? undefined : -1} style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
+                        View {project.github ? 'Live' : 'Project'}
+                      </a>
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
 
-          <button type="button" className="carousel-arrow" onClick={rotateNext} aria-label="Next featured projects" disabled={featuredProjects.length <= 1}>
+          <button type="button" className="carousel-arrow" onClick={rotateNext} aria-label="Next featured project" disabled={!canScrollCarousel || isAnimating || carouselStep === 0}>
             &gt;
           </button>
         </div>

@@ -275,12 +275,26 @@ section {
 }
 
 .featured-projects-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  overflow: hidden;
+}
+
+.featured-projects-track {
+  display: flex;
+  width: 100%;
   gap: 1rem;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.featured-projects-track.transitions-enabled {
+  transition: transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .featured-project-card {
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - 2rem) / 3);
+  min-width: 0;
   margin-bottom: 0;
   display: flex;
   flex-direction: column;
@@ -419,8 +433,12 @@ section {
     gap: 0.75rem;
   }
 
-  .featured-projects-row {
-    grid-template-columns: 1fr;
+  .featured-projects-track {
+    gap: 0.75rem;
+  }
+
+  .featured-project-card {
+    flex-basis: 100%;
   }
 
   .carousel-arrow {
