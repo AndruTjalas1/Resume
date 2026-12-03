@@ -39,7 +39,7 @@
 - [x] Add a featured-project section to the home page.
 - [ ] Add project filtering by technology or domain.
 - [ ] Add project category labels or featured tags.
-- [ ] Add a turn animation when the Home page featured-project carousel rotates.
+- [x] Add a turn animation when the Home page featured-project carousel rotates.
 - [ ] Link each Home page featured-project card to the Projects page.
 
 ## 7. Improve SEO and social sharing
