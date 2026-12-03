@@ -195,6 +195,12 @@ function Home() {
                   className="card featured-project-card"
                   aria-hidden={index < carouselPosition || index >= carouselPosition + CAROUSEL_SIZE}
                 >
+                  <Link
+                    to="/projects"
+                    className="featured-project-card-link"
+                    aria-label={`Explore ${project.title} on the Projects page`}
+                    tabIndex={index >= carouselPosition && index < carouselPosition + CAROUSEL_SIZE ? undefined : -1}
+                  />
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <div className="card-tags">
@@ -204,7 +210,7 @@ function Home() {
                   </div>
                   {project.link !== '#' && (
                     <p style={{ marginTop: '1rem' }}>
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" tabIndex={index >= carouselPosition && index < carouselPosition + CAROUSEL_SIZE ? undefined : -1} style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-secondary featured-project-external-link" tabIndex={index >= carouselPosition && index < carouselPosition + CAROUSEL_SIZE ? undefined : -1} style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
                         View {project.github ? 'Live' : 'Project'}
                       </a>
                     </p>

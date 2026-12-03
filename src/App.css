@@ -292,12 +292,30 @@ section {
 }
 
 .featured-project-card {
+  position: relative;
   box-sizing: border-box;
   flex: 0 0 calc((100% - 2rem) / 3);
   min-width: 0;
   margin-bottom: 0;
   display: flex;
   flex-direction: column;
+}
+
+.featured-project-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.featured-project-card-link:focus-visible {
+  outline: 3px solid var(--secondary-color);
+  outline-offset: 3px;
+}
+
+.featured-project-external-link {
+  position: relative;
+  z-index: 2;
 }
 
 .featured-project-card p {
