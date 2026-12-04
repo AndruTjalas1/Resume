@@ -60,7 +60,7 @@ const projects = [
     description:
       "Collaborating with a team to design a top-down rogue-like game with diverse upgrades, branching options, and strategic lockouts. Built with TypeScript, Phaser, and React, with Python and MongoDB handling game data and server logic.",
     technologies: ["TypeScript", "Phaser", "React", "Python", "MongoDB", "Game Development"],
-    link: "https://polygon-gold.vercel.app",
+    link: "https://polygonsurvival.vercel.app",
     github: "https://github.com/nolanrd04/Polygon",
     featured: true,
   },
