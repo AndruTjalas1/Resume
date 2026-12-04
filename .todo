@@ -37,7 +37,7 @@
 
 ## 6. Add project discovery features
 - [x] Add a featured-project section to the home page.
-- [ ] Add project filtering by technology or domain.
+- [x] Add project filtering by technology or domain.
 - [ ] Add project category labels or featured tags.
 - [x] Add a turn animation when the Home page featured-project carousel rotates.
 - [x] Link each Home page featured-project card to the Projects page.
