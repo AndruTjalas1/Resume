@@ -100,14 +100,12 @@ src/
 
 ## Features to Add
 
-- [ ] Contact form backend integration
-- [ ] Blog/Articles section
 - [ ] Dark mode toggle
 - [ ] Animated scroll effects
 - [ ] Project filtering
-- [ ] Add turn animation for the featured-projects carousel on the Home page
-- [ ] Link Home page featured-project cards to the Projects page
-- [ ] Resume download button
+- [x] Add turn animation for the featured-projects carousel on the Home page
+- [x] Link Home page featured-project cards to the Projects page
+- [x] Resume download button
 
 ## License
 
