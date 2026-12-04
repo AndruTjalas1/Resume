@@ -1,7 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import projects from '../data/projects';
 
 function Projects() {
+  const [technologyFilter, setTechnologyFilter] = useState('');
+  const normalizedFilter = technologyFilter.trim().toLowerCase();
+  const filteredProjects = normalizedFilter
+    ? projects.filter((project) =>
+        project.technologies.some((technology) =>
+          technology.toLowerCase().includes(normalizedFilter)
+        )
+      )
+    : projects;
+
   return (
     <div className="page">
       {/*===========
@@ -20,8 +30,19 @@ function Projects() {
           </p>
         </div>
 
+        <div className="project-filter">
+          <label htmlFor="technology-filter">Filter projects by technology</label>
+          <input
+            id="technology-filter"
+            type="text"
+            value={technologyFilter}
+            onChange={(event) => setTechnologyFilter(event.target.value)}
+            placeholder="Try React, Python, or Docker"
+          />
+        </div>
+
         <div className="grid">
-          {projects.map((project) => (
+          {filteredProjects.map((project) => (
             <div key={project.id} className="card">
               <h3>{project.title}</h3>
               <p>{project.description}</p>
@@ -45,6 +66,11 @@ function Projects() {
             </div>
           ))}
         </div>
+        {filteredProjects.length === 0 && (
+          <p className="project-filter-empty" role="status">
+            No projects found with that technology.
+          </p>
+        )}
       </section>
     </div>
   );

@@ -266,6 +266,41 @@ section {
   display: flex;
 }
 
+/* Project Technology Filter */
+.project-filter {
+  margin-bottom: 1.5rem;
+}
+
+.project-filter label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.project-filter input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.project-filter input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.project-filter-empty {
+  padding: 1rem;
+  color: var(--text-light);
+  text-align: center;
+}
+
 /* Featured Projects Carousel */
 .featured-projects-carousel {
   display: grid;
