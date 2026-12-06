@@ -2,9 +2,19 @@
 
 ## 1. Convert the strongest projects into visual case studies
 - [ ] Select 3-5 strongest projects (consider Deep Learning, Polygon, Kafka, and CityServe).
-- [ ] Add polished screenshots and/or short demo videos.
-- [ ] Add architecture diagrams where helpful.
+- [x] Add project screenshots and architecture diagrams to the CityServe case study.
 - [ ] For each project, explain: problem, contribution, technical decisions, challenges, results, and lessons learned.
+- [ ] Improve the reusable project details template and make it easier to add future case studies.
+- [ ] Create a project details page for Auto-Mute.
+- [ ] Create a project details page for the Personal Portfolio Website.
+- [ ] Create a project details page for Shakespeare Genetic Algorithm.
+- [ ] Create a project details page for Deep Learning Models and Apps.
+- [ ] Create a project details page for C-Minus Compiler.
+- [ ] Create a project details page for Polygon.
+- [ ] Create a project details page for Kafka Weather Tracker.
+- [ ] Create a project details page for Ansible LAMP Stack Provisioner.
+- [x] Create a project details page for CityServe Device Sanitization Compliance System.
+- [ ] Create a project details page for MBG Stat Tracking Website.
 - [ ] Replace “More Projects Coming Soon” with only completed work.
 
 ## 2. Add measurable achievements
