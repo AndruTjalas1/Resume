@@ -89,8 +89,36 @@ const projects = [
       "1st Place - GCU Cloudathon. A guided digital workflow that walks workers through NIST SP 800-88 compliant device wiping and auto-generates audit-ready compliance certificates. Built for CityServe Arizona during the GCU + AWS Cloud-a-thon hackathon with a FastAPI backend and React/TypeScript frontend.",
     technologies: ["React", "TypeScript", "FastAPI", "Python", "JWT Auth"],
     link: "https://github.com/joshnelson00/cloudathon",
+    slug: "cityserve",
     image: "/images/cityserve/dashboard.jpg",
     imageAlt: "CityServe device compliance dashboard",
+    caseStudy: {
+      eyebrow: "1st Place · GCU + AWS Cloud-a-thon",
+      intro:
+        "CityServe helps staff securely sanitize donated devices and produce a record of how each device was handled. The project combines a guided worker workflow with tools for searching devices and tracking organization-wide compliance.",
+      sections: [
+        {
+          title: "The challenge",
+          content:
+            "Device sanitization has to follow the right procedure for the drive type, while leaving a clear audit trail. The application is designed to make that process easier for workers to follow and easier for administrators to monitor.",
+        },
+        {
+          title: "A guided sanitization workflow",
+          content:
+            "Workers enter device information, identify the installed drive, and follow a step-by-step wipe procedure. The interface displays progress and collects drive details before the system generates an audit-ready compliance certificate.",
+        },
+        {
+          title: "Search, administration, and insights",
+          content:
+            "The application also includes searchable device records, an administrative overview of device status and compliance, and a natural-language insights interface for asking questions about device data.",
+        },
+        {
+          title: "Architecture and implementation",
+          content:
+            "The frontend is built with React and TypeScript, with a FastAPI and Python backend and JWT authentication. Project materials include two AWS architecture views: one illustrates an EC2-based application with S3, DynamoDB, and document queries; the other depicts a multi-availability-zone design with load balancing, auto scaling, and asynchronous pub-sub processing. These diagrams show the project's documented designs, not a definitive inventory of deployed services.",
+        },
+      ],
+    },
     images: [
       { src: "/images/cityserve/dashboard.jpg", alt: "CityServe device compliance dashboard" },
       { src: "/images/cityserve/ai-insights.jpg", alt: "AI Insights natural-language device query page" },

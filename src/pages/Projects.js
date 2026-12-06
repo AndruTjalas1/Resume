@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import projects from '../data/projects';
 
 function Projects() {
@@ -43,29 +44,25 @@ function Projects() {
 
         <div className="grid">
           {filteredProjects.map((project) => (
-            <div key={project.id} className="card">
-              {project.images && (
-                <div
-                  className="project-image-gallery"
-                  role="group"
-                  aria-label={`${project.title} screenshots`}
-                >
-                  {project.images.map((image) => (
-                    <a
-                      key={image.src}
-                      href={`${process.env.PUBLIC_URL}${image.src}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <img
-                        src={`${process.env.PUBLIC_URL}${image.src}`}
-                        alt={image.alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </a>
-                  ))}
-                </div>
+            <div
+              key={project.id}
+              className={`card${project.slug ? ' project-detail-card' : ''}`}
+            >
+              {project.slug && (
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="project-card-link"
+                  aria-label={`Read the ${project.title} case study`}
+                />
+              )}
+              {project.image && (
+                <img
+                  className="project-card-image"
+                  src={`${process.env.PUBLIC_URL}${project.image}`}
+                  alt={project.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                />
               )}
               <h3>{project.title}</h3>
               <p>{project.description}</p>
@@ -75,7 +72,7 @@ function Projects() {
                 ))}
               </div>
               {project.link !== "#" && (
-                <p style={{ marginTop: "1rem", display: 'flex', gap: '0.5rem' }}>
+                <p className="project-card-actions" style={{ marginTop: "1rem", display: 'flex', gap: '0.5rem' }}>
                   <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
                     View {project.github ? "Live" : "Project"} →
                   </a>
@@ -85,6 +82,14 @@ function Projects() {
                     </a>
                   )}
                 </p>
+              )}
+              {project.slug && (
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="btn btn-primary project-detail-button"
+                >
+                  Read case study →
+                </Link>
               )}
             </div>
           ))}

@@ -196,9 +196,11 @@ function Home() {
                   aria-hidden={index < carouselPosition || index >= carouselPosition + CAROUSEL_SIZE}
                 >
                   <Link
-                    to="/projects"
+                    to={project.slug ? `/projects/${project.slug}` : '/projects'}
                     className="featured-project-card-link"
-                    aria-label={`Explore ${project.title} on the Projects page`}
+                    aria-label={project.slug
+                      ? `Read the ${project.title} case study`
+                      : `Explore ${project.title} on the Projects page`}
                     tabIndex={index >= carouselPosition && index < carouselPosition + CAROUSEL_SIZE ? undefined : -1}
                   />
                   {project.image && (

@@ -301,12 +301,69 @@ section {
   text-align: center;
 }
 
-/* Project Screenshots */
+/* Project Detail Pages */
+.project-detail-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-detail-back:hover {
+  color: var(--secondary-color);
+}
+
+.project-detail-header {
+  margin-bottom: 2rem;
+}
+
+.project-detail-eyebrow {
+  color: var(--accent-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.project-detail-intro {
+  max-width: 850px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.project-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.project-detail-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.project-detail-sections .card h2 {
+  margin-top: 0;
+}
+
+.project-detail-sections .card p {
+  line-height: 1.7;
+}
+
+.project-detail-gallery-section {
+  margin-top: 2rem;
+}
+
+.project-detail-gallery-section h2 {
+  margin-bottom: 1rem;
+}
+
 .project-image-gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: -0.5rem 0 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
 }
 
 .project-image-gallery a {
@@ -321,6 +378,41 @@ section {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 0.3s ease;
+}
+
+.project-detail-card {
+  position: relative;
+}
+
+.project-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.project-card-link:focus-visible {
+  outline: 3px solid var(--secondary-color);
+  outline-offset: 3px;
+}
+
+.project-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.project-card-actions,
+.project-detail-button {
+  position: relative;
+  z-index: 2;
+}
+
+.project-detail-button {
+  display: inline-block;
 }
 
 .project-image-gallery a:hover img,
