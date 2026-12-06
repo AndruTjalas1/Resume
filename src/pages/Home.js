@@ -201,6 +201,15 @@ function Home() {
                     aria-label={`Explore ${project.title} on the Projects page`}
                     tabIndex={index >= carouselPosition && index < carouselPosition + CAROUSEL_SIZE ? undefined : -1}
                   />
+                  {project.image && (
+                    <img
+                      className="featured-project-image"
+                      src={`${process.env.PUBLIC_URL}${project.image}`}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <div className="card-tags">

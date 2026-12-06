@@ -44,6 +44,29 @@ function Projects() {
         <div className="grid">
           {filteredProjects.map((project) => (
             <div key={project.id} className="card">
+              {project.images && (
+                <div
+                  className="project-image-gallery"
+                  role="group"
+                  aria-label={`${project.title} screenshots`}
+                >
+                  {project.images.map((image) => (
+                    <a
+                      key={image.src}
+                      href={`${process.env.PUBLIC_URL}${image.src}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <img
+                        src={`${process.env.PUBLIC_URL}${image.src}`}
+                        alt={image.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
+                  ))}
+                </div>
+              )}
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <div className="card-tags">

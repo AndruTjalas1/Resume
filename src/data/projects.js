@@ -89,6 +89,18 @@ const projects = [
       "1st Place - GCU Cloudathon. A guided digital workflow that walks workers through NIST SP 800-88 compliant device wiping and auto-generates audit-ready compliance certificates. Built for CityServe Arizona during the GCU + AWS Cloud-a-thon hackathon with a FastAPI backend and React/TypeScript frontend.",
     technologies: ["React", "TypeScript", "FastAPI", "Python", "JWT Auth"],
     link: "https://github.com/joshnelson00/cloudathon",
+    image: "/images/cityserve/dashboard.jpg",
+    imageAlt: "CityServe device compliance dashboard",
+    images: [
+      { src: "/images/cityserve/dashboard.jpg", alt: "CityServe device compliance dashboard" },
+      { src: "/images/cityserve/ai-insights.jpg", alt: "AI Insights natural-language device query page" },
+      { src: "/images/cityserve/device-search.jpg", alt: "Device search and filter page" },
+      { src: "/images/cityserve/admin-analytics.jpg", alt: "Admin analytics overview with compliance statistics" },
+      { src: "/images/cityserve/identify-drive.jpg", alt: "Guided workflow for identifying a device drive" },
+      { src: "/images/cityserve/wipe-procedure.jpg", alt: "Step-by-step NIST 800-88 drive sanitization procedure" },
+      { src: "/images/cityserve/aws-architecture.jpg", alt: "AWS architecture diagram for the CityServe application" },
+      { src: "/images/cityserve/aws-ha-architecture.jpg", alt: "AWS high-availability architecture and pub-sub design" },
+    ],
     featured: true,
   },
   {
