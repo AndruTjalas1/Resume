@@ -25,6 +25,7 @@
 
 ## 3. Make project presentation more convincing
 - [ ] Place live demo and GitHub links prominently on every project card.
+- [ ] Confirm the CityServe repository URL with its owner and replace the current 404 link once a valid location is confirmed.
 - [ ] Verify that every deployed project is working.
 - [ ] Pin the strongest 3-5 repositories on GitHub.
 - [ ] Improve project README files with setup steps, screenshots, architecture, testing, and deployment details.
