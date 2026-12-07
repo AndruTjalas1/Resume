@@ -123,10 +123,6 @@ const projects = [
         },
       ],
       demoVideo: {
-        title: "CityServe: an end-to-end walkthrough",
-        description:
-          "A silent walkthrough of the application, showing the screens and flow built during the GCU + AWS Cloud-a-thon.",
-        url: "https://www.youtube.com/watch?v=Fr5nHxunxcw",
         embedUrl:
           "https://www.youtube-nocookie.com/embed/Fr5nHxunxcw?autoplay=1&mute=1&loop=1&playlist=Fr5nHxunxcw",
       },

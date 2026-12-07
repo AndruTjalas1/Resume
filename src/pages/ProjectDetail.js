@@ -26,25 +26,20 @@ function ProjectDetail() {
         ← All projects
       </Link>
 
+      <header className="project-detail-header">
+        {caseStudy?.eyebrow && (
+          <p className="project-detail-eyebrow">{caseStudy.eyebrow}</p>
+        )}
+        <h1>{project.title}</h1>
+      </header>
+
       {caseStudy?.demoVideo && (
         <section className="project-detail-video-section" aria-labelledby="project-demo-title">
-          <div>
-            <h1>{project.title}</h1>
-            <p className="project-detail-video-eyebrow">Project walkthrough</p>
-            <h2 id="project-demo-title">{caseStudy.demoVideo.title}</h2>
-            <p>{caseStudy.demoVideo.description}</p>
-            <a
-              href={caseStudy.demoVideo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Watch on YouTube →
-            </a>
-          </div>
+          <h2 id="project-demo-title">Video demo</h2>
           <div className="project-detail-video">
             <iframe
               src={caseStudy.demoVideo.embedUrl}
-              title={caseStudy.demoVideo.title}
+              title={`${project.title} video demo`}
               allow="autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
@@ -52,85 +47,86 @@ function ProjectDetail() {
         </section>
       )}
 
-      <header className="project-detail-header">
-        {caseStudy?.eyebrow && (
-          <p className="project-detail-eyebrow">{caseStudy.eyebrow}</p>
-        )}
-        <p className="project-detail-intro">
-          {caseStudy?.intro || project.description}
-        </p>
-        <div className="card-tags">
-          {project.technologies.map((technology) => (
-            <span key={technology} className="tag">{technology}</span>
-          ))}
-        </div>
-        <div className="project-detail-links">
-          {project.link && project.link !== '#' && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              View project →
-            </a>
-          )}
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              GitHub →
-            </a>
-          )}
-        </div>
-      </header>
+      <div className="project-detail-content-layout">
+        <div className="project-detail-main">
+          <div className="project-detail-intro">
+            <p>{caseStudy?.intro || project.description}</p>
+          </div>
+          {caseStudy?.sections?.length > 0 && (
+            <section className="project-detail-sections" aria-label="Project details">
+              {caseStudy.sections.map((section) => {
+                const sectionImages = project.images?.filter(
+                  (image) => image.sectionId === section.id
+                ) || [];
 
-      {caseStudy?.sections?.length > 0 && (
-        <section className="project-detail-sections" aria-label="Project details">
-          {caseStudy.sections.map((section) => {
-            const sectionImages = project.images?.filter(
-              (image) => image.sectionId === section.id
-            ) || [];
-
-            return (
-              <article key={section.id} className="project-detail-article">
-                <div className="project-detail-article-copy">
-                  <h2>{section.title}</h2>
-                  <p>{section.content}</p>
-                </div>
-                {sectionImages.length > 0 && (
-                  <div className="project-image-gallery">
-                    {sectionImages.map((image) => (
-                      <figure key={image.src} className="project-image-gallery-item">
-                        <a
-                          href={`${process.env.PUBLIC_URL}${image.src}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open full-size image: ${image.alt}`}
-                        >
-                          <img
-                            src={`${process.env.PUBLIC_URL}${image.src}`}
-                            alt={image.alt}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </a>
-                        <figcaption>
-                          <h3>{image.title}</h3>
-                          <p>{image.description}</p>
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </section>
-      )}
+                return (
+                  <article key={section.id} className="project-detail-article">
+                    <div className="project-detail-article-copy">
+                      <h2>{section.title}</h2>
+                      <p>{section.content}</p>
+                    </div>
+                    {sectionImages.length > 0 && (
+                      <div className="project-image-gallery">
+                        {sectionImages.map((image) => (
+                          <figure key={image.src} className="project-image-gallery-item">
+                            <a
+                              href={`${process.env.PUBLIC_URL}${image.src}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open full-size image: ${image.alt}`}
+                            >
+                              <img
+                                src={`${process.env.PUBLIC_URL}${image.src}`}
+                                alt={image.alt}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </a>
+                            <figcaption>
+                              <h3>{image.title}</h3>
+                              <p>{image.description}</p>
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </section>
+          )}
+        </div>
+        <aside className="project-detail-sidebar" aria-label="Project information">
+          <h2>Technologies</h2>
+          <div className="card-tags">
+            {project.technologies.map((technology) => (
+              <span key={technology} className="tag">{technology}</span>
+            ))}
+          </div>
+          <div className="project-detail-links">
+            {project.link && project.link !== '#' && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                View project →
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                GitHub →
+              </a>
+            )}
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }
