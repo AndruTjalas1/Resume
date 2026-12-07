@@ -52,7 +52,7 @@ function Projects() {
                 <Link
                   to={`/projects/${project.slug}`}
                   className="project-card-link"
-                  aria-label={`Read the ${project.title} case study`}
+                  aria-label={`Read the ${project.title} See More page`}
                 />
               )}
               {project.image && (
@@ -88,7 +88,7 @@ function Projects() {
                   to={`/projects/${project.slug}`}
                   className="btn btn-primary project-detail-button"
                 >
-                  Read case study →
+                  See More →
                 </Link>
               )}
             </div>
