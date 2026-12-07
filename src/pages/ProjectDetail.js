@@ -26,11 +26,36 @@ function ProjectDetail() {
         ← All projects
       </Link>
 
+      {caseStudy?.demoVideo && (
+        <section className="project-detail-video-section" aria-labelledby="project-demo-title">
+          <div>
+            <h1>{project.title}</h1>
+            <p className="project-detail-video-eyebrow">Project walkthrough</p>
+            <h2 id="project-demo-title">{caseStudy.demoVideo.title}</h2>
+            <p>{caseStudy.demoVideo.description}</p>
+            <a
+              href={caseStudy.demoVideo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch on YouTube →
+            </a>
+          </div>
+          <div className="project-detail-video">
+            <iframe
+              src={caseStudy.demoVideo.embedUrl}
+              title={caseStudy.demoVideo.title}
+              allow="autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </section>
+      )}
+
       <header className="project-detail-header">
         {caseStudy?.eyebrow && (
           <p className="project-detail-eyebrow">{caseStudy.eyebrow}</p>
         )}
-        <h1>{project.title}</h1>
         <p className="project-detail-intro">
           {caseStudy?.intro || project.description}
         </p>
@@ -65,39 +90,45 @@ function ProjectDetail() {
 
       {caseStudy?.sections?.length > 0 && (
         <section className="project-detail-sections" aria-label="Project details">
-          {caseStudy.sections.map((section) => (
-            <article key={section.title} className="card">
-              <h2>{section.title}</h2>
-              <p>{section.content}</p>
-            </article>
-          ))}
-        </section>
-      )}
+          {caseStudy.sections.map((section) => {
+            const sectionImages = project.images?.filter(
+              (image) => image.sectionId === section.id
+            ) || [];
 
-      {project.images?.length > 0 && (
-        <section className="project-detail-gallery-section">
-          <h2>Project screenshots and architecture</h2>
-          <div
-            className="project-image-gallery"
-            role="group"
-            aria-label={`${project.title} screenshots and architecture diagrams`}
-          >
-            {project.images.map((image) => (
-              <a
-                key={image.src}
-                href={`${process.env.PUBLIC_URL}${image.src}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={`${process.env.PUBLIC_URL}${image.src}`}
-                  alt={image.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            ))}
-          </div>
+            return (
+              <article key={section.id} className="project-detail-article">
+                <div className="project-detail-article-copy">
+                  <h2>{section.title}</h2>
+                  <p>{section.content}</p>
+                </div>
+                {sectionImages.length > 0 && (
+                  <div className="project-image-gallery">
+                    {sectionImages.map((image) => (
+                      <figure key={image.src} className="project-image-gallery-item">
+                        <a
+                          href={`${process.env.PUBLIC_URL}${image.src}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open full-size image: ${image.alt}`}
+                        >
+                          <img
+                            src={`${process.env.PUBLIC_URL}${image.src}`}
+                            alt={image.alt}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </a>
+                        <figcaption>
+                          <h3>{image.title}</h3>
+                          <p>{image.description}</p>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </section>
       )}
     </div>

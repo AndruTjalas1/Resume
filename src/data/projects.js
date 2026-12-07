@@ -95,39 +95,107 @@ const projects = [
     caseStudy: {
       eyebrow: "1st Place · GCU + AWS Cloud-a-thon",
       intro:
-        "CityServe helps staff securely sanitize donated devices and produce a record of how each device was handled. The project combines a guided worker workflow with tools for searching devices and tracking organization-wide compliance.",
+        "CityServe is a device-sanitization compliance system designed for CityServe Arizona. It helps staff prepare donated computers for their next use by guiding the sanitization process and keeping a searchable record of what was done.",
       sections: [
         {
+          id: "challenge",
           title: "The challenge",
           content:
-            "Device sanitization has to follow the right procedure for the drive type, while leaving a clear audit trail. The application is designed to make that process easier for workers to follow and easier for administrators to monitor.",
+            "A donated computer can only be safely reused or redistributed after its storage has been handled appropriately. That means staff need to identify the drive, choose a suitable sanitization procedure, complete the steps correctly, and retain evidence of the result. Without a consistent workflow, the process is difficult to repeat and the record of each device can be hard to verify later. CityServe brings those needs into one place: it gives workers a guided path through the task while giving coordinators a clearer way to review devices and their compliance records.",
         },
         {
+          id: "workflow",
           title: "A guided sanitization workflow",
           content:
-            "Workers enter device information, identify the installed drive, and follow a step-by-step wipe procedure. The interface displays progress and collects drive details before the system generates an audit-ready compliance certificate.",
+            "The workflow starts with the worker recording device information and identifying its storage media. That identification matters because the method and instructions depend on the kind of drive being sanitized. CityServe then presents a step-by-step procedure based on the device details, tracks progress as the worker completes it, and collects the information needed to document the outcome. The intended result is a more repeatable process and a compliance certificate that connects the sanitization record to the device, rather than relying on memory or disconnected paperwork.",
         },
         {
+          id: "oversight",
           title: "Search, administration, and insights",
           content:
-            "The application also includes searchable device records, an administrative overview of device status and compliance, and a natural-language insights interface for asking questions about device data.",
+            "Sanitization is only one part of the operational picture: staff also need to find a device again, check its status, and understand progress across the organization. The prototype includes searchable device records, an administrative analytics view, and an Insights page for asking natural-language questions about device data. Together, these views are intended to help a worker return to an individual device's history and help administrators spot patterns or follow up on records that need attention.",
         },
         {
+          id: "architecture",
           title: "Architecture and implementation",
           content:
-            "The frontend is built with React and TypeScript, with a FastAPI and Python backend and JWT authentication. Project materials include two AWS architecture views: one illustrates an EC2-based application with S3, DynamoDB, and document queries; the other depicts a multi-availability-zone design with load balancing, auto scaling, and asynchronous pub-sub processing. These diagrams show the project's documented designs, not a definitive inventory of deployed services.",
+            "The application interface uses React and TypeScript, with a FastAPI and Python backend and JWT-based authentication. The small-scale architecture document describes a prototype centered on an EC2 application server, with AWS storage, database, and document-processing services supporting it. The same project materials also outline a separate production direction with multiple Availability Zones, load balancing, autoscaling, and asynchronous messaging. These are two different stages of the design—not a claim that the proposed production architecture was already deployed. The prototype document also records areas for future hardening, including availability and certificate signing.",
         },
       ],
+      demoVideo: {
+        title: "CityServe: an end-to-end walkthrough",
+        description:
+          "A silent walkthrough of the application, showing the screens and flow built during the GCU + AWS Cloud-a-thon.",
+        url: "https://www.youtube.com/watch?v=Fr5nHxunxcw",
+        embedUrl:
+          "https://www.youtube-nocookie.com/embed/Fr5nHxunxcw?autoplay=1&mute=1&loop=1&playlist=Fr5nHxunxcw",
+      },
     },
     images: [
-      { src: "/images/cityserve/dashboard.jpg", alt: "CityServe device compliance dashboard" },
-      { src: "/images/cityserve/ai-insights.jpg", alt: "AI Insights natural-language device query page" },
-      { src: "/images/cityserve/device-search.jpg", alt: "Device search and filter page" },
-      { src: "/images/cityserve/admin-analytics.jpg", alt: "Admin analytics overview with compliance statistics" },
-      { src: "/images/cityserve/identify-drive.jpg", alt: "Guided workflow for identifying a device drive" },
-      { src: "/images/cityserve/wipe-procedure.jpg", alt: "Step-by-step NIST 800-88 drive sanitization procedure" },
-      { src: "/images/cityserve/aws-architecture.jpg", alt: "AWS architecture diagram for the CityServe application" },
-      { src: "/images/cityserve/aws-ha-architecture.jpg", alt: "AWS high-availability architecture and pub-sub design" },
+      {
+        sectionId: "challenge",
+        src: "/images/cityserve/dashboard.jpg",
+        title: "A quick view of device operations",
+        alt: "CityServe device compliance dashboard showing summary metrics and recent activity",
+        description:
+          "The dashboard brings device and sanitization activity into one view. Staff can quickly scan the current workload and recent records before opening a specific device or workflow.",
+      },
+      {
+        sectionId: "oversight",
+        src: "/images/cityserve/ai-insights.jpg",
+        title: "Ask questions about device records",
+        alt: "CityServe AI Insights page for asking natural-language questions about device data",
+        description:
+          "The Insights page provides a natural-language entry point for exploring device data. It is intended to help administrators query records without manually assembling filters for every question.",
+      },
+      {
+        sectionId: "oversight",
+        src: "/images/cityserve/device-search.jpg",
+        title: "Find a device and its record",
+        alt: "CityServe device search page with filters and matching device records",
+        description:
+          "Search and filters help staff locate devices in the system and review their recorded status. This makes it easier to return to a device's sanitization history and associated information.",
+      },
+      {
+        sectionId: "oversight",
+        src: "/images/cityserve/admin-analytics.jpg",
+        title: "Monitor organization-wide progress",
+        alt: "CityServe admin analytics dashboard showing device and compliance statistics",
+        description:
+          "The administrative analytics view summarizes device and compliance information so coordinators can monitor activity across the organization instead of checking records one at a time.",
+      },
+      {
+        sectionId: "workflow",
+        src: "/images/cityserve/identify-drive.jpg",
+        title: "Identify the drive before sanitizing",
+        alt: "CityServe guided workflow for identifying a device's storage drive",
+        description:
+          "This workflow guides a worker through identifying the installed storage drive. Knowing the drive type is an important preparation step because the sanitization procedure depends on the media being handled.",
+      },
+      {
+        sectionId: "workflow",
+        src: "/images/cityserve/wipe-procedure.jpg",
+        title: "Follow a guided sanitization procedure",
+        alt: "CityServe step-by-step NIST SP 800-88 drive sanitization procedure",
+        description:
+          "The procedure screen presents the assigned sanitization steps and tracks progress as the worker completes them. The workflow is designed to make the process easier to follow and to capture information for the resulting compliance record.",
+      },
+      {
+        sectionId: "architecture",
+        src: "/images/cityserve/aws-architecture.jpg",
+        title: "Documented prototype architecture",
+        alt: "AWS architecture diagram for the documented CityServe prototype",
+        description:
+          "The prototype diagram documents the small-scale design, including a CloudFront-served frontend, an EC2 application server, DynamoDB, Lambda-based document processing, and S3 storage. It represents the architecture documented for the prototype, not a claim that every component is currently deployed.",
+      },
+      {
+        sectionId: "architecture",
+        src: "/images/cityserve/aws-ha-architecture.jpg",
+        title: "Proposed high-availability architecture",
+        alt: "AWS diagram of the proposed CityServe high-availability architecture with load balancing and asynchronous processing",
+        description:
+          "This second diagram presents a proposed production direction: multi-Availability Zone application capacity behind a load balancer, with asynchronous messaging and supporting AWS services. It is a forward-looking design, distinct from the documented prototype.",
+      },
     ],
     featured: true,
   },
