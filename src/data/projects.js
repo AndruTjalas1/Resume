@@ -69,7 +69,7 @@ const projects = [
       "A responsive portfolio website built with React and TypeScript that showcases my projects and skills with smooth navigation and a modern interface. Published with GitHub Pages and Git for automatic updates when changes are pushed.",
     technologies: ["React", "TypeScript", "CSS3", "GitHub Pages", "React Router"],
     link: "https://github.com/AndruTjalas1/Resume",
-    featured: true,
+    featured: false,
   },
   {
     id: 3,
@@ -97,7 +97,7 @@ const projects = [
     ],
     link: "https://deep-learning-projects-green.vercel.app",
     github: "https://github.com/AndruTjalas1/Deep-Learning-Projects",
-    featured: true,
+    featured: false,
   },
   {
     id: 5,
@@ -116,7 +116,7 @@ const projects = [
     technologies: ["TypeScript", "Phaser", "React", "Python", "MongoDB", "Game Development"],
     link: "https://polygonsurvival.vercel.app",
     github: "https://github.com/nolanrd04/Polygon",
-    featured: true,
+    featured: false,
   },
   {
     id: 7,
@@ -125,7 +125,7 @@ const projects = [
       "A real-time data streaming pipeline that uses Apache Kafka to ingest live weather data and process it through producer/consumer services. Containerized with Docker Compose, including Kafka, Zookeeper, and a Kafka UI dashboard for monitoring topics and message flow.",
     technologies: ["Apache Kafka", "Python", "Docker", "Data Streaming"],
     link: "https://github.com/AndruTjalas1/Kafka-weather-tracker",
-    featured: true,
+    featured: false,
   },
   {
     id: 8,
