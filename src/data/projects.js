@@ -4,8 +4,62 @@ const projects = [
     title: "Auto-Mute",
     description:
       "A Windows automation tool that automatically mutes/unmutes system audio based on a customizable schedule. Features include GUI configuration, system tray icon, global hotkey support, persistent watchdog monitoring, and automatic restart on system wake.",
-    technologies: ["Python", "Windows Audio Control", "System Automation"],
+    technologies: ["Python", "Windows Audio Control", "PowerShell", "System Automation"],
     link: "https://github.com/AndruTjalas1/Auto-Mute",
+    slug: "auto-mute",
+    image: "/images/Auto-Mute/automute1.png",
+    imageAlt: "Auto-Mute schedule configuration window",
+    caseStudy: {
+      eyebrow: "Windows desktop automation",
+      intro:
+        "Auto-Mute is a Python-based Windows utility that enforces quiet hours automatically. It combines a simple weekly schedule editor, Windows audio control, system tray status, global hotkeys, and a watchdog process that keeps the service running reliably.",
+      sections: [
+        {
+          id: "scheduling",
+          title: "Flexible weekly scheduling",
+          content:
+            "The schedule editor lets a user configure different start and end times for every day of the week. It supports overnight ranges such as 22:00 to 07:00, applies the selected schedule through a JSON configuration, and includes actions for saving, applying the settings to all days, and restoring defaults.",
+        },
+        {
+          id: "controls",
+          title: "Foreground and background controls",
+          content:
+            "Auto-Mute runs in the background while remaining easy to control. Ctrl+Shift+M toggles scheduled muting on or off anywhere in Windows, desktop notifications report state changes, and the tray menu provides status, pause, resume, and exit actions.",
+        },
+        {
+          id: "reliability",
+          title: "Persistent and recovery-focused operation",
+          content:
+            "A Windows scheduled-task setup and watchdog layer launch the utility at login and monitor the Python process. The watchdog can restart Auto-Mute after a crash or after the computer wakes from sleep, while activity logging helps diagnose startup and recovery behavior.",
+        },
+      ],
+    },
+    images: [
+      {
+        sectionId: "scheduling",
+        src: "/images/Auto-Mute/automute1.png",
+        title: "Configure a quiet schedule",
+        alt: "Auto-Mute schedule configuration window for setting start and end times",
+        description:
+          "The configuration interface shows separate weekday, weekend, and overnight ranges in a clear table. Users can save the schedule or apply one set of times to every day.",
+      },
+      {
+        sectionId: "controls",
+        src: "/images/Auto-Mute/automute2.png",
+        title: "Enabled system tray state",
+        alt: "Green Auto-Mute system tray icon",
+        description:
+          "The green tray indicator shows that scheduled automatic muting is enabled. The tray application can also surface status and controls without keeping a regular window open.",
+      },
+      {
+        sectionId: "controls",
+        src: "/images/Auto-Mute/automute3.png",
+        title: "Paused system tray state",
+        alt: "Red Auto-Mute system tray icon",
+        description:
+          "The red tray indicator shows that scheduled muting is paused. This provides a quick visual distinction and lets a user temporarily disable enforcement while retaining normal system audio control.",
+      },
+    ],
     featured: true,
   },
   {
