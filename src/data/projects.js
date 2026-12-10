@@ -66,9 +66,69 @@ const projects = [
     id: 2,
     title: "Personal Portfolio Website",
     description:
-      "A responsive portfolio website built with React and TypeScript that showcases my projects and skills with smooth navigation and a modern interface. Published with GitHub Pages and Git for automatic updates when changes are pushed.",
-    technologies: ["React", "TypeScript", "CSS3", "GitHub Pages", "React Router"],
+      "A responsive portfolio website built with React and JavaScript to showcase my projects, experience, and technical skills. It includes project filtering, detailed case studies, and a resume download, and is published with GitHub Pages.",
+    technologies: ["React", "JavaScript", "CSS3", "GitHub Pages", "React Router"],
     link: "https://github.com/AndruTjalas1/Resume",
+    slug: "personal-portfolio",
+    image: "/images/Personal Portfolio Website/homepage.png",
+    imageAlt: "Homepage of the personal portfolio website",
+    caseStudy: {
+      eyebrow: "Personal project · React portfolio",
+      intro:
+        "I built this portfolio to bring my software projects, experience, and technical background together in one place. The site uses reusable React components and data-driven project pages so visitors can browse an overview or dig into the work behind an individual project.",
+      sections: [
+        {
+          id: "home",
+          title: "A focused introduction",
+          content:
+            "The homepage introduces my software engineering background and gives visitors direct paths to my work, background, and resume. A featured-project carousel highlights selected work, while summary cards link to relevant sections elsewhere on the site.",
+        },
+        {
+          id: "projects",
+          title: "Projects that are easy to explore",
+          content:
+            "Project information lives in a shared data file and drives both the project cards and individual case-study pages. Visitors can filter the list by technology, open a project for its longer description and screenshots, or follow its available project and source-code links.",
+        },
+        {
+          id: "about",
+          title: "A fuller view of my background",
+          content:
+            "The About page organizes my education, technical skills, professional experience, awards, and interests into sections. This complements the project-focused pages with more context about what I have studied and the teams and work I have contributed to.",
+        },
+        {
+          id: "implementation",
+          title: "Implementation and publishing",
+          content:
+            "The site is built with React and JavaScript, styled with responsive CSS, and uses React Router for navigation. Hash-based routes support publishing the app as a static GitHub Pages site. The project detail layout also reuses the same case-study structure for each project, keeping screenshots, descriptions, and technology tags together in the project data.",
+        },
+      ],
+    },
+    images: [
+      {
+        sectionId: "home",
+        src: "/images/Personal Portfolio Website/homepage.png",
+        title: "Homepage and featured work",
+        alt: "Personal portfolio homepage with introduction and featured projects",
+        description:
+          "The homepage introduces the portfolio and highlights selected projects, with clear links to explore the rest of the site.",
+      },
+      {
+        sectionId: "projects",
+        src: "/images/Personal Portfolio Website/Projects.png",
+        title: "Project catalog",
+        alt: "Portfolio projects page showing project cards and technology tags",
+        description:
+          "Project cards summarize each project and its technologies, with filtering and links to longer case studies.",
+      },
+      {
+        sectionId: "about",
+        src: "/images/Personal Portfolio Website/About.png",
+        title: "Experience and skills",
+        alt: "Portfolio About page with education, skills, and experience sections",
+        description:
+          "The About page brings together education, technical skills, work experience, and other background information.",
+      },
+    ],
     featured: false,
   },
   {
