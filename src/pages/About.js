@@ -47,6 +47,76 @@ function About() {
       </section>
 
       {/*===========
+      AWARDS & COMPETITIONS SECTION
+      ===========*/}
+      <section>
+        <h2><FaTrophy className="icon" /> Awards & Competitions</h2>
+        <div className="card">
+          <h3>1st Place – GCU Cloudathon</h3>
+          <p><strong>Grand Canyon University</strong></p>
+          <p><strong>2026</strong></p>
+          <p>Competed in GCU's Cloudathon and placed 1st out of all participating teams.</p>
+        </div>
+      </section>
+
+      {/*===========
+      PROFESSIONAL EXPERIENCE SECTION
+      ===========*/}
+      <section>
+        <h2><FaBriefcase className="icon" /> Professional Experience</h2>
+
+        {/*----------- EXPERIENCE: SOFTWARE ENGINEER INTERN -----------*/}
+        <div className="card">
+          <h3>Software Engineer Intern (Co-op)</h3>
+          <p><strong>Paychex</strong> - Phoenix, AZ</p>
+          <p><strong>September 2025 - April 2026</strong></p>
+          <p>Built and shipped an internal web application supporting enterprise AI initiatives, creating employee-facing screens with React, TypeScript, and Node.js.</p>
+          <p>Developed application logic and PostgreSQL data storage with Python and FastAPI, hosted on Azure. Worked in an agile team, planning with Jira and Confluence and collaborating through GitHub, Miro, Webex, and Citrix.</p>
+        </div>
+
+        {/*----------- EXPERIENCE: TECHNOLOGY INSTRUCTOR'S ASSISTANT -----------*/}
+        <div className="card">
+          <h3>Technology Instructor's Assistant</h3>
+          <p><strong>Grand Canyon University</strong> - Phoenix, AZ</p>
+          <p><strong>September 2025 - April 2026</strong></p>
+          <p>Helped students build and debug game projects during class and weekly office hours using Unity and C#.</p>
+          <p>Guided students through systems and language-processing assignments in C, Flex, and Bison on Linux, using GitHub to review and track work.</p>
+        </div>
+
+        {/*----------- EXPERIENCE: GAME DESIGNER -----------*/}
+        <div className="card">
+          <h3>Game Designer</h3>
+          <p><strong>Kentish Publishing Company</strong> - Remote</p>
+          <p><strong>May 2025 - June 2025</strong></p>
+          <p>Designed and built a game demo with a remote team using Unity and C#, including a flexible dialogue system designed for future extension.</p>
+          <p>Used Trello, Discord, GitHub, and Miro to keep the team organized and synchronized.</p>
+        </div>
+
+        {/*----------- EXPERIENCE: TUTOR -----------*/}
+        <div className="card">
+          <h3>Tutor</h3>
+          <p><strong>Self-Employed</strong></p>
+          <p><strong>August 2022 - December 2024</strong></p>
+          <p>Tutored students one-on-one primarily in math, as well as English and grammar. Grew clients through word of mouth after starting through a high school peer tutoring referral program. Continued as a volunteer through a college program, helping students understand difficult concepts and complete coursework.</p>
+        </div>
+      </section>
+
+      {/*===========
+      INTERESTS SECTION
+      ===========*/}
+      <section>
+        <h2><FaHeart className="icon" /> Interests</h2>
+        <div className="card">
+          <p>
+            I'm passionate about building user-friendly web applications, learning new technologies,
+            and solving complex problems through code. I enjoy collaborating with teams and contributing
+            to projects that make an impact. I'm particularly interested in full stack development and
+            exploring innovative solutions in software engineering.
+          </p>
+        </div>
+      </section>
+
+      {/*===========
       TECHNICAL SKILLS SECTION
       ===========*/}
       <section id="technical-skills">
@@ -129,76 +199,6 @@ function About() {
               <span className="tag">Problem Solving</span>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/*===========
-      AWARDS & COMPETITIONS SECTION
-      ===========*/}
-      <section>
-        <h2><FaTrophy className="icon" /> Awards & Competitions</h2>
-        <div className="card">
-          <h3>1st Place – GCU Cloudathon</h3>
-          <p><strong>Grand Canyon University</strong></p>
-          <p><strong>2026</strong></p>
-          <p>Competed in GCU's Cloudathon and placed 1st out of all participating teams.</p>
-        </div>
-      </section>
-
-      {/*===========
-      PROFESSIONAL EXPERIENCE SECTION
-      ===========*/}
-      <section>
-        <h2><FaBriefcase className="icon" /> Professional Experience</h2>
-
-        {/*----------- EXPERIENCE: SOFTWARE ENGINEER INTERN -----------*/}
-        <div className="card">
-          <h3>Software Engineer Intern (Co-op)</h3>
-          <p><strong>Paychex</strong> - Phoenix, AZ</p>
-          <p><strong>September 2025 - April 2026</strong></p>
-          <p>Built and shipped an internal web application supporting enterprise AI initiatives, creating employee-facing screens with React, TypeScript, and Node.js.</p>
-          <p>Developed application logic and PostgreSQL data storage with Python and FastAPI, hosted on Azure. Worked in an agile team, planning with Jira and Confluence and collaborating through GitHub, Miro, Webex, and Citrix.</p>
-        </div>
-
-        {/*----------- EXPERIENCE: TECHNOLOGY INSTRUCTOR'S ASSISTANT -----------*/}
-        <div className="card">
-          <h3>Technology Instructor's Assistant</h3>
-          <p><strong>Grand Canyon University</strong> - Phoenix, AZ</p>
-          <p><strong>September 2025 - April 2026</strong></p>
-          <p>Helped students build and debug game projects during class and weekly office hours using Unity and C#.</p>
-          <p>Guided students through systems and language-processing assignments in C, Flex, and Bison on Linux, using GitHub to review and track work.</p>
-        </div>
-
-        {/*----------- EXPERIENCE: GAME DESIGNER -----------*/}
-        <div className="card">
-          <h3>Game Designer</h3>
-          <p><strong>Kentish Publishing Company</strong> - Remote</p>
-          <p><strong>May 2025 - June 2025</strong></p>
-          <p>Designed and built a game demo with a remote team using Unity and C#, including a flexible dialogue system designed for future extension.</p>
-          <p>Used Trello, Discord, GitHub, and Miro to keep the team organized and synchronized.</p>
-        </div>
-
-        {/*----------- EXPERIENCE: TUTOR -----------*/}
-        <div className="card">
-          <h3>Tutor</h3>
-          <p><strong>Self-Employed</strong></p>
-          <p><strong>August 2022 - December 2024</strong></p>
-          <p>Tutored students one-on-one primarily in math, as well as English and grammar. Grew clients through word of mouth after starting through a high school peer tutoring referral program. Continued as a volunteer through a college program, helping students understand difficult concepts and complete coursework.</p>
-        </div>
-      </section>
-
-      {/*===========
-      INTERESTS SECTION
-      ===========*/}
-      <section>
-        <h2><FaHeart className="icon" /> Interests</h2>
-        <div className="card">
-          <p>
-            I'm passionate about building user-friendly web applications, learning new technologies,
-            and solving complex problems through code. I enjoy collaborating with teams and contributing
-            to projects that make an impact. I'm particularly interested in full stack development and
-            exploring innovative solutions in software engineering.
-          </p>
         </div>
       </section>
     </div>
