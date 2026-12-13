@@ -202,7 +202,7 @@ const projects = [
     description:
       "1st Place - GCU Cloudathon. A guided digital workflow that walks workers through NIST SP 800-88 compliant device wiping and auto-generates audit-ready compliance certificates. Built for CityServe Arizona during the GCU + AWS Cloud-a-thon hackathon with a FastAPI backend and React/TypeScript frontend.",
     technologies: ["React", "TypeScript", "FastAPI", "Python", "JWT Auth"],
-    link: "https://github.com/joshnelson00/cloudathon",
+    link: "https://github.com/AndruTjalas1/cloudathon",
     slug: "cityserve",
     image: "/images/cityserve/dashboard.jpg",
     imageAlt: "CityServe device compliance dashboard",
