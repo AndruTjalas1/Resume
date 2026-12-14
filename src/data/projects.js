@@ -68,7 +68,8 @@ const projects = [
     description:
       "A responsive portfolio website built with React and JavaScript to showcase my projects, experience, and technical skills. It includes project filtering, detailed case studies, and a resume download, and is published with GitHub Pages.",
     technologies: ["React", "JavaScript", "CSS3", "GitHub Pages", "React Router"],
-    link: "https://github.com/AndruTjalas1/Resume",
+    link: "https://andrutjalas1.github.io/Resume/",
+    github: "https://github.com/AndruTjalas1/Resume",
     slug: "personal-portfolio",
     image: "/images/Personal Portfolio Website/homepage.png",
     imageAlt: "Homepage of the personal portfolio website",
@@ -129,7 +130,7 @@ const projects = [
           "The About page brings together education, technical skills, work experience, and other background information.",
       },
     ],
-    featured: false,
+    featured: true,
   },
   {
     id: 3,
