@@ -320,6 +320,16 @@ const projects = [
     featured: false,
   },
   {
+    id: 12,
+    title: "Holiday RPG Boss Battle",
+    description:
+      "A turn-based holiday boss battle for the browser, where a TV or computer hosts the game and players can join from their phones by QR code, or play together on one screen. Built with React and TypeScript, using PeerJS/WebRTC for phone-to-host play with no custom backend. Actively being improved.",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "PeerJS", "WebRTC", "Vitest", "GitHub Pages"],
+    link: "https://andrutjalas1.github.io/Christmas-Game-Public/",
+    github: "https://github.com/AndruTjalas1/Christmas-Game-Public",
+    featured: false,
+  },
+  {
     id: 11,
     title: "More Projects Coming Soon",
     description:
