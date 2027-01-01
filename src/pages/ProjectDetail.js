@@ -30,7 +30,7 @@ function ProjectDetail() {
   const caseStudy = project.caseStudy;
 
   return (
-    <div className="page project-detail">
+    <div className={`page project-detail${caseStudy?.snowfall ? ' is-festive' : ''}`}>
       {caseStudy?.snowfall &&
         ['left', 'right'].map((side) => (
           <div key={side} className={`snowfall snowfall-${side}`} aria-hidden="true">

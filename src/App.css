@@ -670,6 +670,92 @@ section {
   }
 }
 
+/* Christmas theme, only for project pages marked festive */
+.project-detail.is-festive .project-detail-header {
+  padding: 2rem 1.5rem;
+  border: 5px solid #ffc300;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #009e3d, #d90429);
+  text-align: center;
+}
+
+.project-detail.is-festive .project-detail-header h1 {
+  color: white;
+  border: none;
+  padding: 0;
+}
+
+.project-detail.is-festive .project-detail-eyebrow {
+  color: #ffe169;
+}
+
+.project-detail.is-festive .project-detail-back {
+  color: #007a2f;
+}
+
+.project-detail.is-festive .project-detail-intro {
+  max-width: none;
+  padding: 1.5rem;
+  border: 3px solid #ffc300;
+  border-radius: 14px;
+  background-color: white;
+}
+
+.project-detail.is-festive .project-detail-intro p {
+  margin-bottom: 0;
+}
+
+/* Candy cane dividers between sections */
+.project-detail.is-festive .project-detail-article {
+  border-top: 8px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #d90429 0 12px, white 12px 24px) 8;
+}
+
+.project-detail.is-festive .project-detail-article h2 {
+  color: #d90429;
+}
+
+.project-detail.is-festive .project-detail-article h2::before {
+  content: '\1F384  ';
+}
+
+.project-detail.is-festive .project-detail-sidebar {
+  border: 4px solid #009e3d;
+  outline: 3px solid #ffc300;
+}
+
+.project-detail.is-festive .project-detail-sidebar h2 {
+  color: #007a2f;
+}
+
+.project-detail.is-festive .tag {
+  background-color: #d90429;
+  color: white;
+}
+
+.project-detail.is-festive .tag:nth-child(even) {
+  background-color: #007a2f;
+}
+
+.project-detail.is-festive .btn-primary {
+  background-color: #d90429;
+}
+
+.project-detail.is-festive .btn-secondary {
+  border-color: #007a2f;
+  color: #007a2f;
+}
+
+/* Framed TV screenshots; the phone row has its own boxes */
+.project-detail.is-festive .project-image-gallery:not(.is-phone-row) a {
+  border: 4px solid #ffc300;
+  background-color: #009e3d;
+}
+
+.project-detail.is-festive .project-image-gallery:not(.is-phone-row) figcaption h3 {
+  color: #d90429;
+}
+
 /* Featured Projects Carousel */
 .featured-projects-carousel {
   display: grid;
