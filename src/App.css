@@ -544,6 +544,132 @@ section {
   outline-offset: 3px;
 }
 
+/* Tall phone screenshots: keep them phone sized instead of full column width */
+.project-image-gallery-item.is-portrait {
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+}
+
+.project-image-gallery-item.is-portrait:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+}
+
+@media (max-width: 768px) {
+  .project-image-gallery-item.is-portrait,
+  .project-image-gallery-item.is-portrait:nth-child(even) {
+    grid-template-columns: minmax(0, 280px);
+    justify-content: center;
+  }
+}
+
+/* Pamphlet style row: phone screenshots side by side, text above each one */
+.project-image-gallery.is-phone-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.project-image-gallery.is-phone-row .project-image-gallery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* Text goes first and takes any spare height, so the images line up */
+.project-image-gallery.is-phone-row figcaption {
+  order: -1;
+  flex: 1;
+  padding: 1.5rem 1.25rem;
+  border: 4px solid #ffc300;
+  border-radius: 14px;
+  background-color: #d90429;
+  color: white;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 16px rgba(217, 4, 41, 0.35);
+}
+
+.project-image-gallery.is-phone-row figcaption h3 {
+  color: white;
+}
+
+.project-image-gallery.is-phone-row .project-image-gallery-item a {
+  order: 0;
+  padding: 0.75rem;
+  border: 4px solid #ffc300;
+  border-radius: 14px;
+  background-color: #009e3d;
+  box-shadow: 0 4px 16px rgba(0, 158, 61, 0.35);
+}
+
+@media (max-width: 768px) {
+  .project-image-gallery.is-phone-row {
+    grid-template-columns: minmax(0, 340px);
+    justify-content: center;
+  }
+}
+
+/* Falling snow down both sides of a project page, like the game's victory screen */
+.snowfall {
+  display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowfall-left {
+  left: 0;
+}
+
+.snowfall-right {
+  right: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -8vh;
+  font-size: 1.8rem;
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(115vh) rotate(360deg);
+  }
+}
+
+/* Only show when there is margin beside the content */
+@media (min-width: 1300px) {
+  .snowfall {
+    display: block;
+    width: 90px;
+  }
+}
+
+/* Wide layout: snow fills the sidebar column and falls behind the sidebar card */
+@media (min-width: 1640px) {
+  .snowfall-left {
+    width: calc(50% - 574px);
+  }
+
+  .snowfall-right {
+    left: calc(50% + 574px);
+    width: auto;
+  }
+
+  .project-detail-sidebar {
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
+
 /* Featured Projects Carousel */
 .featured-projects-carousel {
   display: grid;

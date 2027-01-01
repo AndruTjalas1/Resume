@@ -323,10 +323,109 @@ const projects = [
     id: 12,
     title: "Holiday RPG Boss Battle",
     description:
-      "A turn-based holiday boss battle for the browser, where a TV or computer hosts the game and players can join from their phones by QR code, or play together on one screen. Built with React and TypeScript, using PeerJS/WebRTC for phone-to-host play with no custom backend. Actively being improved.",
+      "A Christmas present that became a project: a turn-based boss battle I built for my family to play together on the TV, using their phones as controllers. This public version swaps the personal moves, references, and images for generic ones.",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "PeerJS", "WebRTC", "Vitest", "GitHub Pages"],
     link: "https://andrutjalas1.github.io/Christmas-Game-Public/",
     github: "https://github.com/AndruTjalas1/Christmas-Game-Public",
+    slug: "holiday-boss-battle",
+    image: "/images/Christmas-Game/Lobby.png",
+    imageAlt: "Holiday RPG Boss Battle lobby with a QR code, room code, and four hero slots",
+    caseStudy: {
+      eyebrow: "Personal project · Browser game",
+      snowfall: true,
+      intro:
+        "I made this game as a Christmas present for my family: a boss battle where they could play as a team, with personalized moves, inside references, and images made just for them. Everyone gathers around the TV, picks a hero on their phone, and takes on the boss together.",
+      sections: [
+        {
+          id: "story",
+          title: "A present you can play",
+          content:
+            "The fun of the original was seeing ourselves in it. The moves and references meant something to the people playing, so the game had to be easy enough for everyone to join in, whatever their comfort with games or technology. The version shown here is the same game with a few improvements and generic heroes, because my family's details belong with my family and not on the internet.",
+        },
+        {
+          id: "lobby",
+          title: "Made for the living room",
+          content:
+            "I designed it to be played on a TV, whether cast from another device, connected over HDMI, or opened directly from the web deployment. Players join by scanning a QR code. In case that fails, they can open the address and type the four-letter room code by hand. Anyone without a phone connected can still be played from the host screen, so a network hiccup does not have to end the game.",
+        },
+        {
+          id: "controller",
+          title: "Why phones?",
+          content:
+            "Everyone in my family already knows how to use a phone. Each person could tap their own choices and feel in control of their hero, and it made my life a little easier too. A player sees large move buttons only on their turn, along with their health and stamina, and picks a target when a move is meant for a teammate.",
+        },
+        {
+          id: "battle",
+          title: "Teaming up against the boss",
+          content:
+            "Each hero has four moves, from quick attacks to heals and finishing blows, and the stronger ones cost stamina. That gives players a reason to think about when to hit hard and when to help a teammate. After the living heroes act, the boss strikes back with its own comedic attacks until one side falls.",
+        },
+        {
+          id: "architecture",
+          title: "How it works",
+          content:
+            "The game is a static React and TypeScript app built with Vite and published on GitHub Pages, with no custom backend. The host screen is in charge of the battle, and phones send their move choices to it over PeerJS/WebRTC. I kept the game content, battle rules, interface, and networking separate, with Vitest tests for the rules and room helpers. The build also targets older browsers, since TV browsers can lag behind, and built-in synthesized sounds cover any missing audio files.",
+        },
+      ],
+    },
+    images: [
+      {
+        sectionId: "lobby",
+        src: "/images/Christmas-Game/Lobby.png",
+        title: "Host lobby",
+        alt: "Host lobby showing a QR code, room code, four hero slots, and start buttons",
+        description:
+          "Players scan the code or enter it by hand. Each hero slot shows that it will play from the TV until a phone claims it.",
+      },
+      {
+        sectionId: "controller",
+        src: "/images/Christmas-Game/SelectCharacterPhoneView.png",
+        title: "Choose a hero",
+        alt: "Phone screen with four heroes available to join",
+        description: "A connected phone shows the room code and the four heroes.",
+        portrait: true,
+      },
+      {
+        sectionId: "controller",
+        src: "/images/Christmas-Game/WatingToStartPhoneView.png",
+        title: "Ready and waiting",
+        alt: "Phone screen showing Hero 1 waiting for the battle to start",
+        description: "The chosen hero stays on screen until the host starts the battle.",
+        portrait: true,
+      },
+      {
+        sectionId: "controller",
+        src: "/images/Christmas-Game/BattlePhoneView.png",
+        title: "Your turn",
+        alt: "Phone screen with four move buttons for Hero 1",
+        description: "Each move button shows what it does and what it costs in stamina.",
+        portrait: true,
+      },
+      {
+        sectionId: "battle",
+        src: "/images/Christmas-Game/BattleScreen.png",
+        title: "The battle screen",
+        alt: "Battle screen with the boss, dialogue, four heroes, and move choices",
+        description:
+          "The boss, story text, party status, and current turn share one screen, with move buttons for heroes played on the host.",
+      },
+      {
+        sectionId: "battle",
+        src: "/images/Christmas-Game/BattlePlayerConnected.png",
+        title: "Waiting on a phone player",
+        alt: "Battle screen waiting for Hero 1's phone, with an option to play on the TV instead",
+        description:
+          "A phone badge marks a connected hero, and the host can take over that turn if needed.",
+      },
+      {
+        sectionId: "battle",
+        src: "/images/Christmas-Game/VictoryScreen.png",
+        title: "Victory!",
+        alt: "Victory screen with a loot list, Play Again button, and falling holiday icons",
+        description:
+          "Winning brings up falling holiday icons, a list of dropped loot, the round count, and how many heroes are still standing.",
+      },
+    ],
     featured: false,
   },
   {

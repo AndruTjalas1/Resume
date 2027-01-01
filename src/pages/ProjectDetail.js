@@ -2,6 +2,15 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import projects from '../data/projects';
 
+// Same falling icons as the game's victory screen, in a fixed layout
+const SNOW_ICONS = ['❄️', '🎄', '⭐', '🎁', '✨'];
+const SNOW_PIECES = Array.from({ length: 14 }, (_, i) => ({
+  emoji: SNOW_ICONS[i % SNOW_ICONS.length],
+  left: (i * 37) % 75,
+  delay: (i * 1.3) % 9,
+  duration: 7 + (i % 5) * 0.8,
+}));
+
 function ProjectDetail() {
   const { slug } = useParams();
   const project = projects.find((item) => item.slug === slug);
@@ -22,6 +31,24 @@ function ProjectDetail() {
 
   return (
     <div className="page project-detail">
+      {caseStudy?.snowfall &&
+        ['left', 'right'].map((side) => (
+          <div key={side} className={`snowfall snowfall-${side}`} aria-hidden="true">
+            {SNOW_PIECES.map((piece, index) => (
+              <span
+                key={index}
+                className="snowflake"
+                style={{
+                  left: `${piece.left}%`,
+                  animationDelay: `-${piece.delay}s`,
+                  animationDuration: `${piece.duration}s`,
+                }}
+              >
+                {piece.emoji}
+              </span>
+            ))}
+          </div>
+        ))}
       <Link to="/projects" className="project-detail-back">
         ← All projects
       </Link>
@@ -66,9 +93,14 @@ function ProjectDetail() {
                       <p>{section.content}</p>
                     </div>
                     {sectionImages.length > 0 && (
-                      <div className="project-image-gallery">
+                      <div
+                        className={`project-image-gallery${sectionImages.every((image) => image.portrait) ? ' is-phone-row' : ''}`}
+                      >
                         {sectionImages.map((image) => (
-                          <figure key={image.src} className="project-image-gallery-item">
+                          <figure
+                            key={image.src}
+                            className={`project-image-gallery-item${image.portrait ? ' is-portrait' : ''}`}
+                          >
                             <a
                               href={`${process.env.PUBLIC_URL}${image.src}`}
                               target="_blank"
