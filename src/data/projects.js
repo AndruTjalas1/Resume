@@ -426,7 +426,7 @@ const projects = [
           "Winning brings up falling holiday icons, a list of dropped loot, the round count, and how many heroes are still standing.",
       },
     ],
-    featured: false,
+    featured: true,
   },
   {
     id: 11,
